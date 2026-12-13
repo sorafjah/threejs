@@ -333,9 +333,9 @@
       discX(0.14, 0.32, C.metal, 0, 0, 0, wr, 12);
       box(0.36, 0.24, 0.34, C.olive, 0, -0.14, 0, wr);                                       // てのひら
       box(0.38, 0.06, 0.36, C.oliveD, 0, -0.03, 0, wr);
-      // クロー：外がわに2本、内がわに1本（親指）。手のひらは横向き。太くて大きい
+      // クロー：内がわに2本、外がわに1本（親指）。指はくの字。手のひらは横向き。太くて大きい
       const hand = grp(0, 0, 0, wr);
-      hand.rotation.y = s * Math.PI / 2;   // 2本の側（ローカル +z）を外がわへ
+      hand.rotation.y = -s * Math.PI / 2;  // 2本の側（ローカル +z）を内がわへ
       const fingers = [];
       function finger(x, z, dir) {
         const f = grp(x, -0.24, z, hand);
@@ -440,7 +440,7 @@
       const open = 0.7 * (1 - st.grab) + 0.05;
       [armL, armR].forEach((a) => a.fingers.forEach(({ f, f2, dir }) => {
         f.rotation.x = dir * open;
-        f2.rotation.x = -dir * (0.35 + 0.3 * st.grab);
+        f2.rotation.x = -dir * (0.85 + 0.35 * st.grab);   // くの字に曲げる
       }));
 
       // 排気のけむり
