@@ -43,12 +43,14 @@
   <script src="./skater-hero.js?v=20261213d"></script>
   <!-- 2026-12-13 追加：こおりのドラゴン（イラスト版）。ice-dragon.js の Models.iceDragon() で作れます -->
   <script src="./ice-dragon.js?v=20261213f"></script>
+  <!-- 2026-12-13 追加：キャタピラロボ（イラスト版）。tank-bot.js の Models.tankBot() で作れます -->
+  <script src="./tank-bot.js?v=20261213g"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-13f -->
+  <!-- build: 2026-12-13g -->
   <div id="ui"></div>
-  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13f</div>
+  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13g</div>
   <script>
     // --------------------------------------------------
     // シーン・カメラ・レンダラーの設定
@@ -89,6 +91,9 @@
     const LIST = [];
     // きょう（2026-12-13）追加ぶん。いちばん上に出す。fixed:true は色違いなし・うごきあり
     const TODAY = '2026-12-13 ドラゴンゲーム用（うごく）', BEFORE = 'これまでのキャラ';
+    if (window.Models && Models.tankBot) {
+      LIST.push({ key: 'tankBot', name: 'キャタピラロボ（緑）', group: '2026-12-13 ゲーム用ロボ（うごく）', fixed: true, orig: false, make: () => Models.tankBot(), scale: 1 });
+    }
     if (window.Models && Models.iceDragon) {
       LIST.push({ key: 'iceDragon', name: 'こおりのドラゴン', group: '2026-12-13 ゲーム用ドラゴン（うごく）', fixed: true, orig: false, make: () => Models.iceDragon(), scale: 1 });
     }
