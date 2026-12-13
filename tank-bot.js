@@ -333,10 +333,12 @@
       discX(0.14, 0.32, C.metal, 0, 0, 0, wr, 12);
       box(0.36, 0.24, 0.34, C.olive, 0, -0.14, 0, wr);                                       // てのひら
       box(0.38, 0.06, 0.36, C.oliveD, 0, -0.03, 0, wr);
-      // クロー：前に2本、うしろに1本（親指）。太くて大きい
+      // クロー：外がわに2本、内がわに1本（親指）。手のひらは横向き。太くて大きい
+      const hand = grp(0, 0, 0, wr);
+      hand.rotation.y = s * Math.PI / 2;   // 2本の側（ローカル +z）を外がわへ
       const fingers = [];
       function finger(x, z, dir) {
-        const f = grp(x, -0.24, z, wr);
+        const f = grp(x, -0.24, z, hand);
         discX(0.07, 0.12, C.metal, 0, 0, 0, f, 8);
         box(0.13, 0.32, 0.13, C.olive, 0, -0.16, 0, f);
         box(0.15, 0.06, 0.15, C.oliveD, 0, -0.05, 0, f);
@@ -427,11 +429,12 @@
       head.rotation.x = 0.08 + st.grab * 0.25;
       const br = Math.sin(t * 1.5) * 0.03;
       // 左うで（+x）：前にのばす／右うで（-x）：まげて前
-      armL.sh.rotation.set(-0.55 - st.grab * 0.35 + br, 0, 0.12);
-      armL.el.rotation.x = -0.75 + st.grab * 0.35;
+      // ひじを外に張る（肩で外へひらき、ひじで手を少し内にもどす）
+      armL.sh.rotation.set(-0.55 - st.grab * 0.35 + br, 0, 0.42);
+      armL.el.rotation.set(-0.75 + st.grab * 0.35, 0, -0.32);
       armL.wr.rotation.x = 0.35 - st.grab * 0.3;
-      armR.sh.rotation.set(-0.35 - st.grab * 0.5 - br, 0, -0.18);
-      armR.el.rotation.x = -1.15 + st.grab * 0.5;
+      armR.sh.rotation.set(-0.35 - st.grab * 0.5 - br, 0, -0.45);
+      armR.el.rotation.set(-1.15 + st.grab * 0.5, 0, 0.32);
       armR.wr.rotation.x = 0.5 - st.grab * 0.2;
       // クロー開閉
       const open = 0.7 * (1 - st.grab) + 0.05;
