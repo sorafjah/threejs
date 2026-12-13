@@ -39,12 +39,14 @@
   <script src="./newchars.js?v=20261115b"></script>
   <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
   <script src="./fly-models.js?v=20261213b"></script>
+  <!-- 2026-12-13 追加：ローラーソード戦士（インラインスケート・バズーカ・光るソード・バーニア）。skater-hero.js の Models.skater() で作れます -->
+  <script src="./skater-hero.js?v=20261213c"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-13 -->
+  <!-- build: 2026-12-13c -->
   <div id="ui"></div>
-  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13</div>
+  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13c</div>
   <script>
     // --------------------------------------------------
     // シーン・カメラ・レンダラーの設定
@@ -85,7 +87,10 @@
     const LIST = [];
     // きょう（2026-12-13）追加ぶん。いちばん上に出す。fixed:true は色違いなし・うごきあり
     const TODAY = '2026-12-13 ドラゴンゲーム用（うごく）', BEFORE = 'これまでのキャラ';
-    if (window.Models) {
+    if (window.Models && Models.skater) {
+      LIST.push({ key: 'skater', name: 'ローラーソード戦士', group: '2026-12-13 ゲーム用ヒーロー（うごく）', fixed: true, orig: false, make: () => Models.skater(), scale: 1 });
+    }
+    if (window.Models && Models.dragon) {
       [['dragon', 'ドラゴン（ひをふく）'], ['mech', 'タンク型ロボ'], ['crayfish', 'ザリガニ'], ['excavator', 'パワーショベル']].forEach(([k, name]) => {
         LIST.push({ key: k, name, group: TODAY, fixed: true, orig: false, make: () => Models[k](), scale: 1 });
       });
@@ -117,6 +122,13 @@
         if (fx) b.style.display = 'none'; else if (!b.classList.contains('orig')) b.style.display = '';
       });
       document.querySelector('#ui .sw.orig').style.display = (!fx && curDef.orig) ? '' : 'none';
+      actBox.innerHTML = '';
+      (current.userData.actions || []).forEach(([k, label]) => {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.addEventListener('click', () => current.userData.act(k));
+        actBox.appendChild(b);
+      });
       flyLight.visible = fx;
       if (fx) {
         const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
@@ -158,6 +170,9 @@
     rotBtn.textContent = '自動回転';
     rotBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; rotBtn.style.outline = controls.autoRotate ? '3px solid #ff7a9c' : ''; });
     ui.appendChild(rotBtn);
+    const actBox = document.createElement('span');
+    actBox.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+    ui.appendChild(actBox);
     show();
 
     // --------------------------------------------------
