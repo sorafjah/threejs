@@ -92,6 +92,20 @@
       return m;
     }
 
+    // 2つに折れ曲がるツノ（根元が太く、先が後ろにそる）
+    const hornM = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.15, metalness: 0.15, emissive: 0x55c8f5, emissiveIntensity: 0.55 });
+    function hornCurve(p, x, y, z, rx, ry, rz, r, l1, l2, bend) {
+      const HORN = [0xe8fbff, 0xcdf1ff, 0xf4fdff, 0xb8e8fb];
+      const g1 = new T.ConeGeometry(r, l1, 6); g1.translate(0, l1 / 2, 0);
+      const m1 = mk(fac(g1, HORN, { jit: 0.08 }), hornM, x, y, z, p);
+      m1.rotation.set(rx, ry, rz);
+      const g2 = new T.ConeGeometry(r * 0.62, l2, 6); g2.translate(0, l2 / 2, 0);
+      const m2 = mk(fac(g2, HORN, { jit: 0.08 }), hornM, 0, l1 * 0.96, 0, m1);
+      m2.rotation.set(bend, 0, 0);
+      const ring = mk(fac(new T.CylinderGeometry(r * 1.25, r * 1.4, 0.1, 6), DARK), bodyM, 0, 0.04, 0, m1);   // 根元の台座
+      return m1;
+    }
+
     const root = new T.Group();
     const fly = grp(0, 0, 0, root);
 
@@ -129,8 +143,8 @@
       const brow = mk(fac(new T.BoxGeometry(0.14, 0.08, 0.34), DARK), bodyM, s * 0.2, 0.2, 0.22, head);   // まゆ
       brow.rotation.set(0.15, s * 0.25, s * -0.35);
       mk(new T.IcosahedronGeometry(0.065, 0), eyeM, s * 0.25, 0.12, 0.26, head);                      // 光る目
-      crystal(0.07, 0.85, head, s * 0.14, 0.22, -0.12, -1.15, 0, -s * 0.15);                           // 大きいツノ
-      crystal(0.055, 0.6, head, s * 0.27, 0.13, -0.2, -1.3, 0, -s * 0.55);
+      hornCurve(head, s * 0.15, 0.2, -0.1, -0.95, 0, -s * 0.2, 0.13, 0.85, 0.75, -0.55);   // 大きいツノ（うしろにそる）
+      hornCurve(head, s * 0.28, 0.1, -0.16, -1.2, 0, -s * 0.75, 0.09, 0.55, 0.5, -0.5);      // 2本目（外がわ）
       crystal(0.045, 0.42, head, s * 0.33, -0.08, -0.15, -1.5, 0, -s * 1.0);                           // ほおのトゲ
       crystal(0.04, 0.3, head, s * 0.3, 0.05, 0.12, -1.2, 0, -s * 0.9);
     });
@@ -149,7 +163,9 @@
     for (let i = 0; i < 5; i++) [-1, 1].forEach((s) => {
       mk(fac(new T.ConeGeometry(0.028, i === 0 ? 0.14 : 0.09, 4), [0xf4fbff, 0xdff3ff], { jit: 0.05 }), bodyM, s * (0.15 - i * 0.022), 0.03, 0.3 + i * 0.12, jaw);
     });
-    const mouth = grp(0, -0.16, 0.95, head);                                       // ブレスの出口
+    const mouth = grp(0, -0.1, 0.12, head);                                        // ブレスの出口：のどの奥
+    const throat = mk(new T.IcosahedronGeometry(0.17, 1), new T.MeshBasicMaterial({ color: 0xaaf0ff, transparent: true, opacity: 0.9 }), 0, -0.08, 0.14, head);   // のどの光
+    throat.visible = false;
 
     // ---------- しっぽ ----------
     const tail = [];
@@ -213,23 +229,30 @@
       wings.push({ pv, s });
     });
 
-    // ---------- 脚 ----------
+    // ---------- 脚（太い筋肉のももと、大きなツメの足）----------
     const legs = [];
     [[1, 0.85, true], [-1, 0.85, true], [1, -0.95, false], [-1, -0.95, false]].forEach(([s, z, front]) => {
-      const hip = grp(s * 0.44, -0.4, z, fly);
-      hip.scale.setScalar(1.3);
-      const th = mk(lathe([[front ? 0.17 : 0.24, -0.05], [front ? 0.15 : 0.21, 0.25], [front ? 0.1 : 0.12, 0.58]], 5, BLUE), bodyM, 0, 0, 0, hip);
-      th.rotation.x = Math.PI / 2;                                                  // y下向きへ
-      const knee = grp(0, -0.55, 0, hip);
-      const sh = mk(lathe([[front ? 0.11 : 0.13, -0.03], [0.075, 0.48]], 5, BLUE), bodyM, 0, 0, 0, knee);
+      const k = front ? 1 : 1.22;                                                   // うしろ足のほうが太い
+      const hip = grp(s * 0.5, -0.35, z, fly);
+      mk(fac(new T.IcosahedronGeometry(0.34 * k, 0), BLUE), bodyM, 0, 0.02, 0, hip);          // 付け根のもりあがり
+      const th = mk(lathe([[0.2 * k, -0.08], [0.33 * k, 0.12], [0.3 * k, 0.34], [0.17 * k, 0.6]], 7, BLUE), bodyM, 0, 0, 0, hip);
+      th.rotation.x = Math.PI / 2;
+      crystal(0.07, 0.34, hip, s * 0.18 * k, 0.12, -0.1, -2.0, 0, s * 0.9);                   // ももの氷
+      const knee = grp(0, -0.6, 0, hip);
+      mk(fac(new T.IcosahedronGeometry(0.2 * k, 0), DARK), bodyM, 0, 0, 0.02, knee);           // ひざ
+      crystal(0.06, 0.28, knee, 0, 0.02, -0.14, -2.4);                                       // ひざ・ひじのトゲ
+      const sh = mk(lathe([[0.17 * k, -0.04], [0.19 * k, 0.14], [0.11 * k, 0.5]], 7, BLUE), bodyM, 0, 0, 0, knee);
       sh.rotation.x = Math.PI / 2;
-      const foot = grp(0, -0.45, 0, knee);
-      mk(fac(new T.BoxGeometry(0.2, 0.1, 0.22), BLUE), bodyM, 0, -0.03, 0.05, foot);
-      for (let k = -1; k <= 1; k++) {                                               // 氷のツメ
-        const c = crystal(0.035, 0.22, foot, k * 0.07, -0.05, 0.15, 2.0, 0, 0);
-        c.rotation.y = k * 0.25;
+      const foot = grp(0, -0.5, 0, knee);
+      mk(fac(new T.BoxGeometry(0.34 * k, 0.16, 0.34), BLUE), bodyM, 0, -0.04, 0.07, foot);     // 大きな足
+      for (let t = -1; t <= 1; t++) {                                                       // 太いゆび＋氷のツメ
+        const toe = grp(t * 0.12 * k, -0.04, 0.2, foot);
+        toe.rotation.y = t * 0.3;
+        const tg = new T.CylinderGeometry(0.05 * k, 0.07 * k, 0.28, 5); tg.rotateX(Math.PI / 2); tg.translate(0, 0, 0.12);
+        mk(fac(tg, BLUE), bodyM, 0, 0, 0, toe);
+        const c = crystal(0.055 * k, 0.3, toe, 0, -0.02, 0.28, 1.9, 0, 0);                     // ツメ
       }
-      crystal(0.04, 0.2, knee, 0, 0.02, -0.08, -2.4);                               // ひじ・かかとのトゲ
+      crystal(0.05, 0.24, foot, 0, -0.02, -0.12, -2.4);                                      // かかと
       legs.push({ hip, knee, foot, front, s });
     });
 
@@ -336,6 +359,8 @@
       head.rotation.x = 0.35 - jawOpen * 0.15;
       jaw.rotation.x = 0.04 + jawOpen * 0.6;
       mouthIn.visible = jawOpen > 0.3;
+      throat.visible = breathing || jawOpen > 0.5;
+      if (throat.visible) throat.scale.setScalar(0.8 + 0.35 * Math.abs(Math.sin(t * 22)) + (breathing ? 0.3 : 0));
 
       const fr = root.userData.fireRange || 1;
       if (breathing || bState.mode !== 'off') mouthFrame();
