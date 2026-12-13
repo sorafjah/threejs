@@ -674,6 +674,7 @@
       }
     });
 
+    g.userData.parts = { body, cara, claws, tail, fan, legs };   // ゲームで動かす・当たり判定に使う
     g.userData.view = { dist: 8, target: [0, 0.7, 0.5], title: 'ザリガニ' };
     g.userData.update = (t) => {
       body.rotation.x = Math.sin(t * 1.3) * 0.03 - 0.04;
