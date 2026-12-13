@@ -41,12 +41,14 @@
   <script src="./fly-models.js?v=20261213b"></script>
   <!-- 2026-12-13 追加：ローラーソード戦士（インラインスケート・バズーカ・光るソード・バーニア）。skater-hero.js の Models.skater() で作れます -->
   <script src="./skater-hero.js?v=20261213d"></script>
+  <!-- 2026-12-13 追加：こおりのドラゴン（イラスト版）。ice-dragon.js の Models.iceDragon() で作れます -->
+  <script src="./ice-dragon.js?v=20261213e"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-13d -->
+  <!-- build: 2026-12-13e -->
   <div id="ui"></div>
-  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13d</div>
+  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13e</div>
   <script>
     // --------------------------------------------------
     // シーン・カメラ・レンダラーの設定
@@ -87,6 +89,9 @@
     const LIST = [];
     // きょう（2026-12-13）追加ぶん。いちばん上に出す。fixed:true は色違いなし・うごきあり
     const TODAY = '2026-12-13 ドラゴンゲーム用（うごく）', BEFORE = 'これまでのキャラ';
+    if (window.Models && Models.iceDragon) {
+      LIST.push({ key: 'iceDragon', name: 'こおりのドラゴン', group: '2026-12-13 ゲーム用ドラゴン（うごく）', fixed: true, orig: false, make: () => Models.iceDragon(), scale: 1 });
+    }
     if (window.Models && Models.skater) {
       LIST.push({ key: 'skater', name: 'ローラーソード戦士', group: '2026-12-13 ゲーム用ヒーロー（うごく）', fixed: true, orig: false, make: () => Models.skater(), scale: 1 });
     }
