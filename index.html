@@ -37,12 +37,14 @@
 
   <!-- 3. 作成したモデルJSファイルを読み込み -->
   <script src="./newchars.js?v=20261115b"></script>
+  <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
+  <script src="./fly-models.js?v=20261213"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-11-15b -->
+  <!-- build: 2026-12-13 -->
   <div id="ui"></div>
-  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-11-15b</div>
+  <div style="position:fixed;right:8px;bottom:6px;font:11px sans-serif;color:#667;z-index:5">v2026-12-13</div>
   <script>
     // --------------------------------------------------
     // シーン・カメラ・レンダラーの設定
@@ -81,10 +83,17 @@
     // 表示するキャラの一覧（ひよこ・パンダ＋新キャラ11種）
     // 新キャラは newchars.js の NEW_CHARS / NEW_PALETTES から読み込みます
     const LIST = [];
+    // きょう（2026-12-13）追加ぶん。いちばん上に出す。fixed:true は色違いなし・うごきあり
+    const TODAY = '2026-12-13 ドラゴンゲーム用（うごく）', BEFORE = 'これまでのキャラ';
+    if (window.Models) {
+      [['dragon', 'ドラゴン（ひをふく）'], ['mech', 'タンク型ロボ'], ['crayfish', 'ザリガニ'], ['excavator', 'パワーショベル']].forEach(([k, name]) => {
+        LIST.push({ key: k, name, group: TODAY, fixed: true, orig: false, make: () => Models[k](), scale: 1 });
+      });
+    }
     if (window.NEW_CHARS) {
       for (const k in NEW_CHARS) {
         const c = NEW_CHARS[k];
-        LIST.push({ key: k, name: c.name, orig: !!c.orig, make: (pal) => c.create(pal), scale: c.orig ? (k === 'dog' ? 0.9 : k === 'cat' ? 1.3 : 1.0) : 1.7 });
+        LIST.push({ key: k, name: c.name, group: BEFORE, orig: !!c.orig, make: (pal) => c.create(pal), scale: c.orig ? (k === 'dog' ? 0.9 : k === 'cat' ? 1.3 : 1.0) : 1.7 });
       }
     } else {
       console.error("newchars.js の読み込みを確認してください。");
@@ -92,19 +101,46 @@
     const PAL_KEYS = window.NEW_PALETTES ? Object.keys(NEW_PALETTES) : [];
 
     let current = null, curDef = LIST[0], curPal = null;   // curPal が null のときは元の色（もとからいたキャラだけ）
+    const flyLight = new THREE.HemisphereLight(0xffffff, 0x778899, 0.7);   // うごくモデル用の補助ライト
+    scene.add(flyLight);
+    const gridHelper = new THREE.GridHelper(10, 10, 0x9fb0c4, 0xc9d4e2);
+    scene.add(gridHelper);
     function show() {
-      if (!curDef.orig && !curPal) curPal = PAL_KEYS[0];
+      if (!curDef.fixed && !curDef.orig && !curPal) curPal = PAL_KEYS[0];
       if (current) scene.remove(current);
-      current = curDef.make(curPal ? NEW_PALETTES[curPal] : undefined);
+      current = curDef.make(curDef.fixed ? undefined : (curPal ? NEW_PALETTES[curPal] : undefined));
       current.scale.setScalar(curDef.scale);
       scene.add(current);
-      document.querySelectorAll('#ui .sw').forEach(b => b.classList.toggle('on', (b.dataset.k || null) === curPal));
-      document.querySelector('#ui .sw.orig').style.display = curDef.orig ? '' : 'none';
+      const fx = !!curDef.fixed;
+      document.querySelectorAll('#ui .sw').forEach(b => {
+        b.classList.toggle('on', !fx && (b.dataset.k || null) === curPal);
+        if (fx) b.style.display = 'none'; else if (!b.classList.contains('orig')) b.style.display = '';
+      });
+      document.querySelector('#ui .sw.orig').style.display = (!fx && curDef.orig) ? '' : 'none';
+      flyLight.visible = fx;
+      if (fx) {
+        const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
+        controls.target.set(v.target[0], v.target[1], v.target[2]);
+        const dir = new THREE.Vector3().fromArray(v.dir || [0.55, 0.3, 0.78]).normalize();
+        camera.position.copy(controls.target).addScaledVector(dir, v.dist);
+        gridHelper.position.y = v.groundY || 0;
+        gridHelper.scale.setScalar(2.4);
+      } else {
+        controls.target.set(0, 0.9, 0);
+        camera.position.set(0, 1.5, 3.5);
+        gridHelper.position.y = 0;
+        gridHelper.scale.setScalar(1);
+      }
+      controls.update();
     }
 
     const ui = document.getElementById('ui');
     const sel = document.createElement('select');
-    LIST.forEach((d, i) => { const o = document.createElement('option'); o.value = i; o.textContent = d.name; sel.appendChild(o); });
+    let grp = null, grpEl = null;
+    LIST.forEach((d, i) => {
+      if (d.group !== grp) { grp = d.group; grpEl = document.createElement('optgroup'); grpEl.label = grp; sel.appendChild(grpEl); }
+      const o = document.createElement('option'); o.value = i; o.textContent = d.name; grpEl.appendChild(o);
+    });
     sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); });
     ui.appendChild(sel);
     const ob = document.createElement('button');
@@ -118,18 +154,21 @@
       b.addEventListener('click', () => { curPal = k; show(); });
       ui.appendChild(b);
     });
-    controls.target.set(0, 0.9, 0);
+    const rotBtn = document.createElement('button');
+    rotBtn.textContent = '自動回転';
+    rotBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; rotBtn.style.outline = controls.autoRotate ? '3px solid #ff7a9c' : ''; });
+    ui.appendChild(rotBtn);
     show();
-
-    // 床の目安（グリッド線）
-    const gridHelper = new THREE.GridHelper(10, 10, 0x9fb0c4, 0xc9d4e2);
-    scene.add(gridHelper);
 
     // --------------------------------------------------
     // アニメーションループ & ウィンドウサイズ調整
     // --------------------------------------------------
+    const clock = new THREE.Clock();
+    let tm = 0;
     function animate() {
       requestAnimationFrame(animate);
+      tm += Math.min(1 / 30, clock.getDelta());
+      if (curDef.fixed && current && current.userData.update) current.userData.update(tm);
       controls.update();
       renderer.render(scene, camera);
     }
