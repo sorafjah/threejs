@@ -147,8 +147,8 @@
     rot(box(0.22, 0.13, 0.08, C.plate, 0, 0.15, 0.12, head), -0.15, 0, 0);      // フェイスプレート
     rot(box(0.12, 0.08, 0.06, C.armor, 0, 0.07, 0.12, head), 0.35, 0, 0);       // あご
     const visor = [];
+    visor.push(box(0.22, 0.02, 0.02, C.visor, 0, 0.165, 0.172, head));          // 横一文字のバイザー
     [-1, 1].forEach((s) => {
-      visor.push(rot(box(0.11, 0.018, 0.02, C.visor, s * 0.05, 0.165, 0.165, head), 0, s * -0.25, s * 0.28));   // V字のバイザー
       discX(0.055, 0.04, C.plate, s * 0.15, 0.15, -0.01, head);                // 耳
       const ring = new T.TorusGeometry(0.035, 0.008, 4, 12); ring.rotateY(Math.PI / 2);
       mesh(ring, C.orange, s * 0.172, 0.15, -0.01, head);
@@ -326,7 +326,7 @@
     g.userData.input = input;
     g.userData.parts = { rig, hips, torso, head, armR, armL, sword, baz, muzzle, swordTip, flames, nozzles };
     g.userData.slash = () => { if (st.slashT < 0 || st.slashT > 0.55) st.slashT = 0; };
-    g.userData.view = { dist: 6.2, target: [0, 1.15, 0], title: 'ローラーソード戦士', groundY: 0, dir: [0.75, 0.25, 0.75] };
+    g.userData.view = { dist: 6.2, target: [0, 1.15, 0], title: 'メカ戦士', groundY: 0, dir: [0.75, 0.25, 0.75] };
 
     // 自動デモ用の動作
     let demoAct = null, demoT0 = 0;
