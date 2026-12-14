@@ -1,8 +1,8 @@
-/* こおりのドラゴン（Three.js r128 グローバル THREE 用）  2026-12-13 イラスト版
+/* 氷のドラゴン（Three.js r128 グローバル THREE 用）  2026-12-13 イラスト版
    Models.iceDragon() で THREE.Group を返す。
    ・青いローポリ（モザイクのような面）の体、白っぽいおなか、光る水色の目
    ・頭・せなか・しっぽに氷のクリスタルのトゲ、大きなコウモリ型の翼
-   ・こおりのブレス：氷のかけらと冷気をはき、先に大きな氷のかたまりができて飛んでいき、くだける
+   ・氷のブレス：のどの奥から、氷のかけらと冷気を口のすきまにそってはく
    ・頭が +z、翼をひろげた幅 約11、全長 約10
 
    使い方：
@@ -11,7 +11,7 @@
      d.userData.fire = null;   // null：6秒ごとに自動でブレス／true：はき続ける／false：はかない
      d.userData.fireRange = 1; // ブレスの届く長さ（倍率）
      d.userData.flap = 1;      // はばたきの速さ（倍率）
-     d.userData.parts.boulder  // 氷のかたまり（d.userData.boulderActive が true のとき当たり判定に使える）
+     d.userData.boulderActive  // 氷のかたまりは なくしたので、いつも false
      d.userData.parts.mouth    // 口の先
 */
 (function (root) {
@@ -93,9 +93,9 @@
     }
 
     // 2つに折れ曲がるツノ（根元が太く、先が後ろにそる）
-    const hornM = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.15, metalness: 0.15, emissive: 0x55c8f5, emissiveIntensity: 0.55 });
+    const hornM = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.2, metalness: 0.1, emissive: 0x2a98d6, emissiveIntensity: 0.3 });
     function hornCurve(p, x, y, z, rx, ry, rz, r, l1, l2, bend) {
-      const HORN = [0xe8fbff, 0xcdf1ff, 0xf4fdff, 0xb8e8fb];
+      const HORN = [0x6cc9f2, 0x55bdec, 0x82d5f6, 0x4ab2e6];   // 水色
       const g1 = new T.ConeGeometry(r, l1, 6); g1.translate(0, l1 / 2, 0);
       const m1 = mk(fac(g1, HORN, { jit: 0.08 }), hornM, x, y, z, p);
       m1.rotation.set(rx, ry, rz);
@@ -163,9 +163,7 @@
     for (let i = 0; i < 5; i++) [-1, 1].forEach((s) => {
       mk(fac(new T.ConeGeometry(0.028, i === 0 ? 0.14 : 0.09, 4), [0xf4fbff, 0xdff3ff], { jit: 0.05 }), bodyM, s * (0.15 - i * 0.022), 0.03, 0.3 + i * 0.12, jaw);
     });
-    const mouth = grp(0, -0.1, 0.12, head);                                        // ブレスの出口：のどの奥
-    const throat = mk(new T.IcosahedronGeometry(0.17, 1), new T.MeshBasicMaterial({ color: 0xaaf0ff, transparent: true, opacity: 0.9 }), 0, -0.08, 0.14, head);   // のどの光
-    throat.visible = false;
+    const mouth = grp(0, -0.27, 0.12, head);                                       // ブレスの出口：のどの奥（上あごのしたがわ）
 
     // ---------- しっぽ ----------
     const tail = [];
@@ -174,7 +172,7 @@
     for (let i = 0; i < 10; i++) {
       const g = grp(0, i === 0 ? 0.05 : 0, i === 0 ? -1.3 : -0.72, parent);
       g.rotation.x = i < 4 ? -0.04 : 0.05;
-      const sg = mk(lathe([[TR[i], 0.08], [TR[i + 1], -0.8]], 6, BLUE, { belly: BELLY }), bodyM, 0, 0, 0, g);
+      const sg = mk(lathe([[TR[i + 1], -0.8], [TR[i], 0.08]], 6, BLUE, { belly: BELLY }), bodyM, 0, 0, 0, g);
         crystal(0.04 + TR[i] * 0.16, 0.18 + TR[i] * 0.6, g, 0, TR[i] * 0.85, -0.35, -2.2);
       if (i > 5) [-1, 1].forEach((s) => crystal(0.035, 0.25, g, s * TR[i] * 0.8, 0.02, -0.3, -2.3, 0, s * 0.9));
       tail.push(g);
@@ -256,7 +254,7 @@
       legs.push({ hip, knee, foot, front, s });
     });
 
-    // ---------- こおりのブレス ----------
+    // ---------- 氷のブレス ----------
     const shardGeo = fac(new T.OctahedronGeometry(1, 0), ICE, { jit: 0.15 });
     shardGeo.scale(0.6, 1, 0.6);
     const mistGeo = new T.IcosahedronGeometry(1, 0);
@@ -271,8 +269,7 @@
       m.visible = false;
       mists.push({ m, v: new T.Vector3(), age: 0, life: 0, alive: false });
     }
-    const boulder = mk(fac(new T.IcosahedronGeometry(1, 1), ICE, { jit: 0.18 }), new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.15, metalness: 0.1, emissive: 0x3aa8e0, emissiveIntensity: 0.4 }), 0, 0, 0, root);
-    boulder.visible = false;
+    const boulder = new T.Group();                                                  // 氷のかたまりは なくした（古い呼び出し用に、からの入れ物だけ残す）
     const iceLight = new T.PointLight(0x9fe8ff, 0, 8);
     root.add(iceLight);
 
@@ -302,17 +299,6 @@
       p.v.copy(mD).multiplyScalar((5 + Math.random() * 2) * fr).add(new T.Vector3((Math.random() - 0.5), (Math.random() - 0.5), (Math.random() - 0.5)).multiplyScalar(fr));
       p.m.visible = true;
     }
-    function shatter(at, size) {                                                    // 氷のかたまりがくだける
-      for (let i = 0; i < 16; i++) {
-        const p = shards.find((q) => !q.alive);
-        if (!p) return;
-        p.alive = true; p.age = 0; p.life = 0.9 + Math.random() * 0.5; p.grav = 9; p.s0 = (0.12 + Math.random() * 0.15) * size;
-        p.m.position.copy(at).add(new T.Vector3((Math.random() - 0.5), (Math.random() - 0.5), (Math.random() - 0.5)).multiplyScalar(size));
-        p.v.set((Math.random() - 0.5) * 5, Math.random() * 3, (Math.random() - 0.5) * 5);
-        p.m.visible = true;
-      }
-    }
-    const bState = { mode: 'off', size: 0, v: new T.Vector3(), t: 0 };
 
     let emitAcc = 0, mistAcc = 0, jawOpen = 0, lastT = null, phase = 0, forced = 0;
     root.userData.fire = null;
@@ -320,8 +306,8 @@
     root.userData.flap = 1;
     root.userData.boulderActive = false;
     root.userData.parts = { fly, head, jaw, mouth, boulder, wings, tail, legs, neck };
-    root.userData.view = { dist: 19, target: [0, 0.3, -0.8], title: 'こおりのドラゴン', groundY: -3.2, dir: [0.9, 0.22, 0.45] };
-    root.userData.actions = [['breath', 'こおりのブレス']];
+    root.userData.view = { dist: 19, target: [0, 0.3, -0.8], title: '氷のドラゴン', groundY: -3.2, dir: [0.9, 0.22, 0.45] };
+    root.userData.actions = [['breath', '氷のブレス']];
     root.userData.act = (name) => { if (name === 'breath') forced = 2.2; };
 
     root.userData.update = (t) => {
@@ -359,37 +345,19 @@
       head.rotation.x = 0.35 - jawOpen * 0.15;
       jaw.rotation.x = 0.04 + jawOpen * 0.6;
       mouthIn.visible = jawOpen > 0.3;
-      throat.visible = breathing || jawOpen > 0.5;
-      if (throat.visible) throat.scale.setScalar(0.8 + 0.35 * Math.abs(Math.sin(t * 22)) + (breathing ? 0.3 : 0));
 
+      mouth.rotation.x = jawOpen * 0.25;                                          // 口のすきまのまんなかへ向ける
       const fr = root.userData.fireRange || 1;
-      if (breathing || bState.mode !== 'off') mouthFrame();
+      if (breathing) mouthFrame();
       if (breathing) {
         emitAcc += dt * 70; mistAcc += dt * 18;
         while (emitAcc >= 1) { emitShard(fr); emitAcc -= 1; }
         while (mistAcc >= 1) { emitMist(fr); mistAcc -= 1; }
         iceLight.position.copy(mP).addScaledVector(mD, 1.5 * fr);
         iceLight.intensity = 2 + Math.random() * 0.8;
-        // ブレスの先で氷のかたまりが大きくなる
-        if (bState.mode === 'off') { bState.mode = 'grow'; bState.size = 0.05; }
-        if (bState.mode === 'grow') {
-          bState.size = Math.min(1.0 * Math.sqrt(fr), bState.size + dt * 0.7);
-          boulder.position.copy(mP).addScaledVector(mD, (2.4 + bState.size * 1.3) * fr);
-          bState.v.copy(mD);
-        }
       } else {
         iceLight.intensity *= 0.85;
-        if (bState.mode === 'grow') { bState.mode = 'fly'; bState.t = 0; bState.v.multiplyScalar(9 * fr); }
       }
-      if (bState.mode === 'fly') {
-        bState.t += dt;
-        bState.v.y -= 2 * dt;
-        boulder.position.addScaledVector(bState.v, dt);
-        if (bState.t > 0.9) { shatter(boulder.position, bState.size); bState.mode = 'off'; }
-      }
-      boulder.visible = bState.mode !== 'off';
-      root.userData.boulderActive = boulder.visible;
-      if (boulder.visible) { boulder.scale.setScalar(bState.size); boulder.rotation.x += dt * 1.5; boulder.rotation.y += dt * 2; }
 
       shards.forEach((p) => {
         if (!p.alive) return;
