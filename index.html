@@ -157,10 +157,8 @@
 
     const ui = document.getElementById('ui');
     const sel = document.createElement('select');
-    let grp = null, grpEl = null;
     LIST.forEach((d, i) => {
-      if (d.group !== grp) { grp = d.group; grpEl = document.createElement('optgroup'); grpEl.label = grp; sel.appendChild(grpEl); }
-      const o = document.createElement('option'); o.value = i; o.textContent = d.name; grpEl.appendChild(o);
+      const o = document.createElement('option'); o.value = i; o.textContent = d.name; sel.appendChild(o);
     });
     sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); });
     ui.appendChild(sel);
