@@ -39,6 +39,8 @@
   <script src="./newchars.js?v=20261115b"></script>
   <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
   <script src="./fly-models.js?v=20261214m"></script>
+  <!-- 2026-12-15 追加：フィギュアスケーター 男子・女子（ローポリ・骨入り）。figure-skater.js の Models.figureSkaterGirl() / Models.figureSkaterBoy() で作れます -->
+  <script src="./figure-skater.js?v=20261215a"></script>
   <!-- 2026-12-13 追加：ローラーソード戦士（インラインスケート・バズーカ・光るソード・バーニア）。skater-hero.js の Models.skater() で作れます -->
   <script src="./skater-hero.js?v=20261214m"></script>
   <!-- 2026-12-13 追加：氷のドラゴン（イラスト版）。ice-dragon.js の Models.iceDragon() で作れます -->
@@ -48,7 +50,7 @@
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-13j -->
+  <!-- build: 2026-12-15a -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -90,6 +92,10 @@
     const LIST = [];
     // きょう（2026-12-13）追加ぶん。いちばん上に出す。fixed:true は色違いなし・うごきあり
     const TODAY = 'ゲーム用（うごく）', BEFORE = 'これまでのキャラ';
+    if (window.Models && Models.figureSkaterGirl) {
+      LIST.push({ key: 'fsGirl', name: 'フィギュアスケーター（女子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterGirl(), scale: 1 });
+      LIST.push({ key: 'fsBoy', name: 'フィギュアスケーター（男子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterBoy({ palette: 1 }), scale: 1 });
+    }
     if (window.Models && Models.tankBot) {
       LIST.push({ key: 'tankBot', name: 'キャタピラロボ（緑）', group: 'ゲーム用ロボ（うごく）', fixed: true, orig: false, make: () => Models.tankBot(), scale: 1 });
     }
