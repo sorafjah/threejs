@@ -54,10 +54,12 @@
   <script src="./real-dragon.js?v=20261222a"></script>
   <!-- 2026-12-24 追加：プロレスラー（ローポリ・骨入り）。wrestler.js の Models.wrestler() で作れます。3Dソフト用は wrestler.glb -->
   <script src="./wrestler.js?v=20261224a"></script>
+  <!-- 2026-12-24 追加：女性・男性（骨入り）。human.js の Models.woman() / Models.man()。きれいな表示ページは woman/ man/ -->
+  <script src="./human.js?v=20261224a"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-24a -->
+  <!-- build: 2026-12-24b -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -107,6 +109,10 @@
     }
     if (window.Models && Models.wrestler) {
       LIST.push({ key: 'wrestler', name: 'プロレスラー（ローポリ）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.wrestler(), scale: 1 });
+    }
+    if (window.Models && Models.woman) {
+      LIST.push({ key: 'woman', name: '女性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./woman/', 'きれいに見る'], make: () => Models.woman(), scale: 1 });
+      LIST.push({ key: 'man', name: '男性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./man/', 'きれいに見る'], make: () => Models.man(), scale: 1 });
     }
     if (window.Models && Models.figureSkaterGirl) {
       LIST.push({ key: 'fsGirl', name: 'フィギュアスケーター（女子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterGirl(), scale: 1 });
