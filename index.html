@@ -56,10 +56,12 @@
   <script src="./wrestler.js?v=20261224e"></script>
   <!-- 2026-12-24 追加：女性・男性（骨入り）。human.js の Models.woman() / Models.man()。きれいな表示ページは woman/ man/ -->
   <script src="./human.js?v=20261224a"></script>
+  <!-- 2026-12-25 追加：黒服の男（スーツ・サングラス・二丁の銃、骨入り）。suit-man.js の Models.suitMan() で作れます。3Dソフト用は suit-man.glb -->
+  <script src="./suit-man.js?v=20261225a"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-24b -->
+  <!-- build: 2026-12-25a -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -106,6 +108,9 @@
     }
     if (window.Models && Models.redDragon) {
       LIST.push({ key: 'redDragon', name: 'ドラゴン（ローポリ）', group: 'ゲーム用ドラゴン（うごく）', fixed: true, orig: false, make: () => Models.redDragon(), scale: 1 });
+    }
+    if (window.Models && Models.suitMan) {
+      LIST.push({ key: 'suitMan', name: '黒服の男', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['https://sorafjah.github.io/suits/', 'ゲームで見る'], make: () => Models.suitMan(), scale: 1 });
     }
     if (window.Models && Models.wrestler) {
       LIST.push({ key: 'wrestler', name: 'プロレスラー（ローポリ）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.wrestler(), scale: 1 });
