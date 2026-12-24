@@ -58,10 +58,12 @@
   <script src="./human.js?v=20261224a"></script>
   <!-- 2026-12-25 追加：黒服の男（スーツ・サングラス・二丁の銃、骨入り）。suit-man.js の Models.suitMan() で作れます。3Dソフト用は suit-man.glb -->
   <script src="./suit-man.js?v=20261225a"></script>
+  <!-- 2026-12-25 追加：ネコちん（本物のネコ寄り・骨入り・毛つき）。neko.js の Models.neko() で作れます。きれいな表示ページは neko/ -->
+  <script src="./neko.js?v=20261225a"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-25a -->
+  <!-- build: 2026-12-25b -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -119,6 +121,9 @@
       LIST.push({ key: 'woman', name: '女性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./woman/', 'きれいに見る'], make: () => Models.woman(), scale: 1 });
       LIST.push({ key: 'man', name: '男性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./man/', 'きれいに見る'], make: () => Models.man(), scale: 1 });
     }
+    if (window.Models && Models.neko) {
+      LIST.push({ key: 'neko', name: 'ネコちん（本物より）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./neko/', 'きれいに見る'], make: () => Models.neko(), scale: 1 });
+    }
     if (window.Models && Models.figureSkaterGirl) {
       LIST.push({ key: 'fsGirl', name: 'フィギュアスケーター（女子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterGirl(), scale: 1 });
       LIST.push({ key: 'fsBoy', name: 'フィギュアスケーター（男子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterBoy({ palette: 1 }), scale: 1 });
@@ -154,7 +159,7 @@
     scene.add(gridHelper);
     function show() {
       if (!curDef.fixed && !curDef.orig && !curPal) curPal = PAL_KEYS[0];
-      if (current) scene.remove(current);
+      if (current) { scene.remove(current); if (current.userData.dispose) current.userData.dispose(); }
       current = curDef.make(curDef.fixed ? undefined : (curPal ? NEW_PALETTES[curPal] : undefined));
       current.scale.setScalar(curDef.scale);
       scene.add(current);

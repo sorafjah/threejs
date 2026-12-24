@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>3Dのネコちん</title>
+<meta name="description" content="指で回して、なでて見られる3Dのネコ。すわる、香箱ずわり、毛づくろい、あくびなどの動きつき">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#cfc4b2;color:#4a392c;font:700 15px/1.4 "BIZ UDPGothic",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100dvh;display:block;touch-action:none}
+a,button{font:inherit;color:inherit;min-height:44px;border:0;border-radius:14px;padding:0 13px;background:#fffaf1;text-decoration:none;display:flex;align-items:center;justify-content:center;touch-action:manipulation;cursor:pointer}
+button[aria-pressed=true]{background:#c05f44;color:#fff}a:focus-visible,button:focus-visible{outline:3px solid #c05f44;outline-offset:2px}
+#top{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:none}#top>*{pointer-events:auto}#top .r{margin-left:auto}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:0 10px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;pointer-events:none}
+#act{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px}#act button{pointer-events:auto}
+#tip{margin:0;font-size:13px;background:#fffaf1cc;padding:3px 12px;border-radius:10px}@media(max-height:420px){#tip{display:none}#act button{font-size:13px;padding:0 9px}}#load{position:fixed;inset:0;display:grid;place-items:center}
+</style></head><body>
+<!-- build: 2026-12-25a -->
+<div id="load">よみこみ中</div>
+<div id="top"><a href="../#neko">← 一覧</a><button id="face" aria-pressed="false">顔</button><a class="r" href="https://sorafjah.github.io/nukochin/">ゲームで あそぶ</a></div>
+<div id="ui"><p id="tip">ネコちんを なでる。まわりを さわると 回せます</p><div id="act"></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=s=>document.querySelector(s);window.THREE=THREE;
+await new Promise((ok,ng)=>{const s=document.createElement('script');s.src='../neko.js?v=20261225a';s.onload=ok;s.onerror=ng;document.head.append(s)});
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.05,30);
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(R.domElement);
+{const c=document.createElement('canvas');c.width=8;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#cbbfac');g.addColorStop(.6,'#e2d9ca');g.addColorStop(1,'#cfc3b0');x.fillStyle=g;x.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;S.background=t}
+const sun=new THREE.DirectionalLight('#fff0dc',3);sun.position.set(-1.6,2.6,1.7);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-.7,right:.7,top:.7,bottom:-.7,near:.5,far:7});sun.shadow.bias=-.0008;sun.shadow.normalBias=.002;sun.shadow.radius=5;S.add(sun,new THREE.HemisphereLight('#eaf0f8','#8f7a62',1.3));
+const fl=new THREE.Mesh(new THREE.CircleGeometry(6,48),new THREE.ShadowMaterial({color:'#4a3018',opacity:.34}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+const n=Models.neko({shells:Math.min(innerWidth,innerHeight)<500?16:20}),u=n.userData;S.add(n);u.light({dir:[-1.6,2.6,1.7],color:[1.12,1,.84],sky:[.50,.55,.62],ground:[.34,.29,.23],back:[.6,.58,.53]});
+const O=new OrbitControls(C,R.domElement);O.enableDamping=true;O.enablePan=false;O.minDistance=.45;O.maxDistance=4;O.maxPolarAngle=1.55;
+let face=false;const head=()=>u.cat?new THREE.Vector3(...u.mind.headW).multiplyScalar(.1):new THREE.Vector3(0,.3,0);
+function frame(){const W=innerWidth,H=innerHeight,top=H<420?8:62,bot=$('#ui').offsetHeight+4,free=Math.max(120,H-top-bot),t=Math.tan(C.fov*Math.PI/360);
+  C.setViewOffset(W,H,0,Math.round((bot-top)/2),W,H);const h=face?.1:.235,w=face?.1:.27,d=Math.max(h/(t*free/H),w/(t*C.aspect));O.target.copy(face?head():new THREE.Vector3(0,.19,0));C.position.set(.22,.26,1).normalize().multiplyScalar(d).add(O.target);O.update()}
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();frame()}addEventListener('resize',size);
+$('#face').onclick=()=>{face=!face;$('#face').setAttribute('aria-pressed',face);frame()};
+const bs=u.actions.map(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.onclick=()=>{u.act(k);bs.forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#act').append(b);return b});bs[0].setAttribute('aria-pressed',true);size();document.fonts.ready.then(frame);
+// ネコの上から始めたら なでる、外なら まわす
+const rc=new THREE.Raycaster(),v=new THREE.Vector2(),mv=new THREE.Vector3();let on=null;const ray=(x,y)=>{v.set(x/innerWidth*2-1,1-y/innerHeight*2);rc.setFromCamera(v,C);return rc.ray};
+const rel=e=>{if(on&&on.id===e.pointerId){on=null;O.enabled=true}};
+R.domElement.addEventListener('pointerdown',e=>{if(on)return;const r=ray(e.clientX,e.clientY);if(u.pet(r,mv.set(0,0,0),1/60)){$("#tip").style.visibility="hidden";on={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY};O.enabled=false;R.domElement.setPointerCapture(e.pointerId);e.stopImmediatePropagation()}},true);
+addEventListener('pointermove',e=>{if(on&&on.id===e.pointerId){on.x=e.clientX;on.y=e.clientY}});addEventListener('pointerup',rel);addEventListener('pointercancel',rel);
+document.addEventListener('gesturestart',e=>e.preventDefault());
+const ck=new THREE.Clock();let tm=0;
+function step(dt){tm+=dt;if(on){const s=2*C.position.distanceTo(O.target)*Math.tan(C.fov*Math.PI/360)/innerHeight;mv.set((on.x-on.lx)*s,-(on.y-on.ly)*s,0).applyQuaternion(C.quaternion);on.lx=on.x;on.ly=on.y;u.pet(ray(on.x,on.y),mv,dt)}u.update(tm);if(face&&u.cat){const h=head(),k=1-Math.exp(-dt*4),d=h.sub(O.target).multiplyScalar(k);O.target.add(d);C.position.add(d)}O.update()}
+window.__v={step,render:()=>R.render(S,C),u,C,O,R,frame,manual:false};
+R.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),1/30);if(!__v.manual){step(dt);R.render(S,C)}});
+u.ready.then(()=>{$('#load').remove();window.__v.ready=true}).catch(()=>{$('#load').textContent='よみこめませんでした。ページを開きなおしてください'});
+</script></body></html>
