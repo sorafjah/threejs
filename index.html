@@ -60,10 +60,12 @@
   <script src="./suit-man.js?v=20261225a"></script>
   <!-- 2026-12-25 追加：ネコちん（本物のネコ寄り・骨入り・毛つき）。neko.js の Models.neko() で作れます。きれいな表示ページは neko/ -->
   <script src="./neko.js?v=20261225a"></script>
+  <!-- 2026-12-25 追加：柴犬（骨入り・毛つき・表情つき）。shiba.js の Models.shiba() で作れます。きれいな表示ページは shiba/ -->
+  <script src="./shiba.js?v=20261225a"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-25b -->
+  <!-- build: 2026-12-25c -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -120,6 +122,9 @@
     if (window.Models && Models.woman) {
       LIST.push({ key: 'woman', name: '女性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./woman/', 'きれいに見る'], make: () => Models.woman(), scale: 1 });
       LIST.push({ key: 'man', name: '男性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./man/', 'きれいに見る'], make: () => Models.man(), scale: 1 });
+    }
+    if (window.Models && Models.shiba) {
+      LIST.push({ key: 'shiba', name: '柴犬（本物より）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./shiba/', 'きれいに見る'], make: () => Models.shiba(), scale: 1 });
     }
     if (window.Models && Models.neko) {
       LIST.push({ key: 'neko', name: 'ネコちん（本物より）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./neko/', 'きれいに見る'], make: () => Models.neko(), scale: 1 });
