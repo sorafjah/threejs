@@ -10,7 +10,7 @@
 (function (root) {
   const T = root.THREE;
   const Models = root.Models || (root.Models = {});
-  const URL_ = new URL('wrestler.glb?v=20261224d', (document.currentScript && document.currentScript.src) || location.href).href;
+  const URL_ = new URL('wrestler.glb?v=20261224e', (document.currentScript && document.currentScript.src) || location.href).href;
   Models.wrestler = function (o) {
     o = o || {};
     const g = new T.Group(), u = g.userData, acts = {};
