@@ -52,10 +52,12 @@
   <!-- 2026-12-22 追加：ドラゴン（本気版）。real-dragon.js の Models.realDragon() で作れます。GLTFLoader が必要。きれいな表示ページは real-dragon/ -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="./real-dragon.js?v=20261222a"></script>
+  <!-- 2026-12-24 追加：プロレスラー（ローポリ・骨入り）。wrestler.js の Models.wrestler() で作れます。3Dソフト用は wrestler.glb -->
+  <script src="./wrestler.js?v=20261224a"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
-  <!-- build: 2026-12-22a -->
+  <!-- build: 2026-12-24a -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -103,6 +105,9 @@
     if (window.Models && Models.redDragon) {
       LIST.push({ key: 'redDragon', name: 'ドラゴン（ローポリ）', group: 'ゲーム用ドラゴン（うごく）', fixed: true, orig: false, make: () => Models.redDragon(), scale: 1 });
     }
+    if (window.Models && Models.wrestler) {
+      LIST.push({ key: 'wrestler', name: 'プロレスラー（ローポリ）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.wrestler(), scale: 1 });
+    }
     if (window.Models && Models.figureSkaterGirl) {
       LIST.push({ key: 'fsGirl', name: 'フィギュアスケーター（女子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterGirl(), scale: 1 });
       LIST.push({ key: 'fsBoy', name: 'フィギュアスケーター（男子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterBoy({ palette: 1 }), scale: 1 });
@@ -131,7 +136,7 @@
     }
     const PAL_KEYS = window.NEW_PALETTES ? Object.keys(NEW_PALETTES) : [];
 
-    let current = null, curDef = LIST.find(d => d.key === 'redDragon') || LIST[0], curPal = null;   // curPal が null のときは元の色（もとからいたキャラだけ）
+    let current = null, curDef = LIST.find(d => d.key === location.hash.slice(1)) || LIST.find(d => d.key === 'wrestler') || LIST[0], curPal = null;   // curPal が null のときは元の色（もとからいたキャラだけ）
     const flyLight = new THREE.HemisphereLight(0xffffff, 0x778899, 0.7);   // うごくモデル用の補助ライト
     scene.add(flyLight);
     const gridHelper = new THREE.GridHelper(10, 10, 0x9fb0c4, 0xc9d4e2);
