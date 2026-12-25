@@ -1,256 +1,96 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3Dモデルズ</title>
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-      background-color: #e8eff7;
-    }
-    canvas {
-      display: block;
-    }
-    #ui {
-      position: fixed; top: 10px; left: 10px; z-index: 5;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      font-family: "BIZ UDPGothic", sans-serif; color: #333;
-    }
-    #ui select, #ui button {
-      font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px;
-      border-radius: 10px; border: 0; background: #fff; color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.25);
-    }
-    #ui .sw { width: 44px; padding: 0; border: 3px solid #fff; }
-    #ui .sw.on { border-color: #ff7a9c; }
-  </style>
-
-  <!-- 1. Three.js 本体 (r128系) の読み込み -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- 2. カメラ操作用 (OrbitControls) の読み込み -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-  <!-- 3. 作成したモデルJSファイルを読み込み -->
-  <script src="./newchars.js?v=20261115b"></script>
-  <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
-  <script src="./fly-models.js?v=20261214m"></script>
-  <!-- 2026-12-15 追加：フィギュアスケーター 男子・女子（ローポリ・骨入り）。figure-skater.js の Models.figureSkaterGirl() / Models.figureSkaterBoy() で作れます -->
-  <script src="./figure-skater.js?v=20261215d"></script>
-  <!-- 2026-12-13 追加：ローラーソード戦士（インラインスケート・バズーカ・光るソード・バーニア）。skater-hero.js の Models.skater() で作れます -->
-  <script src="./skater-hero.js?v=20261214m"></script>
-  <!-- 2026-12-13 追加：氷のドラゴン（イラスト版）。ice-dragon.js の Models.iceDragon() で作れます -->
-  <script src="./ice-dragon.js?v=20261214m"></script>
-  <!-- 2026-12-13 追加：キャタピラロボ（イラスト版）。tank-bot.js の Models.tankBot() で作れます -->
-  <script src="./tank-bot.js?v=20261214m"></script>
-  <!-- 2026-12-22 追加：ドラゴン（ローポリ・骨入り）。red-dragon.js の Models.redDragon() で作れます。3Dソフト用は red-dragon.glb -->
-  <script src="./red-dragon.js?v=20261222a"></script>
-  <!-- 2026-12-22 追加：ドラゴン（本気版）。real-dragon.js の Models.realDragon() で作れます。GLTFLoader が必要。きれいな表示ページは real-dragon/ -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="./real-dragon.js?v=20261222a"></script>
-  <!-- 2026-12-24 追加：プロレスラー（ローポリ・骨入り）。wrestler.js の Models.wrestler() で作れます。3Dソフト用は wrestler.glb -->
-  <script src="./wrestler.js?v=20261224e"></script>
-  <!-- 2026-12-24 追加：女性・男性（骨入り）。human.js の Models.woman() / Models.man()。きれいな表示ページは woman/ man/ -->
-  <script src="./human.js?v=20261224a"></script>
-  <!-- 2026-12-25 追加：黒服の男（スーツ・サングラス・二丁の銃、骨入り）。suit-man.js の Models.suitMan() で作れます。3Dソフト用は suit-man.glb -->
-  <script src="./suit-man.js?v=20261225a"></script>
-  <!-- 2026-12-25 追加：ネコちん（本物のネコ寄り・骨入り・毛つき）。neko.js の Models.neko() で作れます。きれいな表示ページは neko/ -->
-  <script src="./neko.js?v=20261225a"></script>
-  <!-- 2026-12-25 追加：まるっこい柴犬（ふとまゆ・たれ目、骨入り・毛つき・表情つき）。shiba.js の Models.shiba() で作れます。きれいな表示ページは shiba/ -->
-  <script src="./shiba.js?v=20261225b"></script>
-  <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Dモデルズ</title>
+<meta name="description" content="動くキャラ・どうぶつ・ロボ・ドラゴンの3Dモデル集。ブラウザで回して見て、GLBデータを保存できます。">
+<meta property="og:title" content="3Dモデルズ">
+<meta property="og:description" content="ブラウザで回して見られる3Dモデル集">
+<meta property="og:image" content="https://sorafjah.github.io/threejs/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#f1f2f6; --ink:#232838; --accent:#e8553f; --muted:#646b7d; --line:#dfe1e9; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; touch-action:manipulation; }
+header { background:var(--ink); color:#fff; padding:12px 16px; position:sticky; top:0; z-index:2; }
+header h1 { font-size:1.2rem; letter-spacing:.04em; }
+header p { font-size:.78rem; opacity:.85; }
+main { max-width:1200px; margin:0 auto; padding:14px 12px 60px; }
+.tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.tabs button { font:inherit; font-size:.9rem; min-height:44px; padding:0 16px; border-radius:22px; border:1.5px solid var(--line); background:#fff; color:var(--ink); }
+.tabs button.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:980px) { .cards { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:700px) { .cards { grid-template-columns:repeat(2,1fr); gap:8px; } }
+.card { background:#fff; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.card > a.view { color:inherit; text-decoration:none; flex:1; display:block; }
+.card img { display:block; width:100%; height:auto; aspect-ratio:4/3; background:#e9ebf1; }
+.body { padding:8px 10px 4px; }
+.body h2 { font-size:.92rem; line-height:1.4; }
+.body p { font-size:.76rem; color:var(--muted); }
+.meta { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; font-size:.68rem; color:var(--muted); align-items:center; }
+.meta span { border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+.meta .new { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+.dl, .nodl { margin:6px 10px 10px; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:.8rem; text-align:center; }
+.dl { background:var(--accent); color:#fff; text-decoration:none; font-weight:700; }
+.nodl { color:var(--muted); background:var(--bg); }
+details { background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:0 14px; margin-bottom:12px; font-size:.85rem; }
+summary { min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer; }
+details ul { padding:0 0 12px 1.2em; }
+</style>
 </head>
 <body>
-  <!-- build: 2026-12-25d -->
-  <div id="ui"></div>
-  <script>
-    // --------------------------------------------------
-    // シーン・カメラ・レンダラーの設定
-    // --------------------------------------------------
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xe8eff7);   // 明るい背景
-
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
-    camera.position.set(0, 1.5, 3.5);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    document.body.appendChild(renderer.domElement);
-
-    // マウスドラッグでカメラをぐるぐる回せるようにする
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-
-    // ライトの設定（明るく照らす）
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-    scene.add(ambientLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.55);
-    dirLight.position.set(3, 5, 4);
-    scene.add(dirLight);
-
-    // --------------------------------------------------
-    // モデルの呼び出しと配置
-    // --------------------------------------------------
-    // 表示するキャラの一覧（ひよこ・パンダ＋新キャラ11種）
-    // 新キャラは newchars.js の NEW_CHARS / NEW_PALETTES から読み込みます
-    const LIST = [];
-    // きょう（2026-12-13）追加ぶん。いちばん上に出す。fixed:true は色違いなし・うごきあり
-    const TODAY = 'ゲーム用（うごく）', BEFORE = 'これまでのキャラ';
-    if (window.Models && Models.realDragon) {
-      LIST.push({ key: 'realDragon', name: 'ドラゴン（本気版）', group: 'ゲーム用ドラゴン（うごく）', fixed: true, orig: false, link: ['./real-dragon/', '渓谷で見る'], make: () => Models.realDragon(), scale: 1 });
-    }
-    if (window.Models && Models.redDragon) {
-      LIST.push({ key: 'redDragon', name: 'ドラゴン（ローポリ）', group: 'ゲーム用ドラゴン（うごく）', fixed: true, orig: false, make: () => Models.redDragon(), scale: 1 });
-    }
-    if (window.Models && Models.suitMan) {
-      LIST.push({ key: 'suitMan', name: '黒服の男', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['https://sorafjah.github.io/suits/', 'ゲームで見る'], make: () => Models.suitMan(), scale: 1 });
-    }
-    if (window.Models && Models.wrestler) {
-      LIST.push({ key: 'wrestler', name: 'プロレスラー（ローポリ）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.wrestler(), scale: 1 });
-    }
-    if (window.Models && Models.woman) {
-      LIST.push({ key: 'woman', name: '女性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./woman/', 'きれいに見る'], make: () => Models.woman(), scale: 1 });
-      LIST.push({ key: 'man', name: '男性（20代）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./man/', 'きれいに見る'], make: () => Models.man(), scale: 1 });
-    }
-    if (window.Models && Models.shiba) {
-      LIST.push({ key: 'shiba', name: 'おデブ柴犬', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./shiba/', 'きれいに見る'], make: () => Models.shiba(), scale: 1 });
-    }
-    if (window.Models && Models.neko) {
-      LIST.push({ key: 'neko', name: 'ネコちん（本物より）', group: 'ゲーム用（うごく）', fixed: true, orig: false, link: ['./neko/', 'きれいに見る'], make: () => Models.neko(), scale: 1 });
-    }
-    if (window.Models && Models.figureSkaterGirl) {
-      LIST.push({ key: 'fsGirl', name: 'フィギュアスケーター（女子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterGirl(), scale: 1 });
-      LIST.push({ key: 'fsBoy', name: 'フィギュアスケーター（男子）', group: 'ゲーム用（うごく）', fixed: true, orig: false, make: () => Models.figureSkaterBoy({ palette: 1 }), scale: 1 });
-    }
-    if (window.Models && Models.tankBot) {
-      LIST.push({ key: 'tankBot', name: 'キャタピラロボ（緑）', group: 'ゲーム用ロボ（うごく）', fixed: true, orig: false, make: () => Models.tankBot(), scale: 1 });
-    }
-    if (window.Models && Models.iceDragon) {
-      LIST.push({ key: 'iceDragon', name: '氷のドラゴン', group: 'ゲーム用ドラゴン（うごく）', fixed: true, orig: false, make: () => Models.iceDragon(), scale: 1 });
-    }
-    if (window.Models && Models.skater) {
-      LIST.push({ key: 'skater', name: 'メカ戦士', group: 'ゲーム用ヒーロー（うごく）', fixed: true, orig: false, make: () => Models.skater(), scale: 1 });
-    }
-    if (window.Models && Models.dragon) {
-      [['dragon', 'ドラゴン（ひをふく）'], ['mech', 'タンク型ロボ'], ['crayfish', 'ザリガニ'], ['excavator', 'パワーショベル']].forEach(([k, name]) => {
-        LIST.push({ key: k, name, group: TODAY, fixed: true, orig: false, make: () => Models[k](), scale: 1 });
-      });
-    }
-    if (window.NEW_CHARS) {
-      for (const k in NEW_CHARS) {
-        const c = NEW_CHARS[k];
-        LIST.push({ key: k, name: c.name, group: BEFORE, orig: !!c.orig, make: (pal) => c.create(pal), scale: c.orig ? (k === 'dog' ? 0.9 : k === 'cat' ? 1.3 : 1.0) : 1.7 });
-      }
-    } else {
-      console.error("newchars.js の読み込みを確認してください。");
-    }
-    const PAL_KEYS = window.NEW_PALETTES ? Object.keys(NEW_PALETTES) : [];
-
-    let current = null, curDef = LIST.find(d => d.key === location.hash.slice(1)) || LIST.find(d => d.key === 'wrestler') || LIST[0], curPal = null;   // curPal が null のときは元の色（もとからいたキャラだけ）
-    const flyLight = new THREE.HemisphereLight(0xffffff, 0x778899, 0.7);   // うごくモデル用の補助ライト
-    scene.add(flyLight);
-    const gridHelper = new THREE.GridHelper(10, 10, 0x9fb0c4, 0xc9d4e2);
-    scene.add(gridHelper);
-    function show() {
-      if (!curDef.fixed && !curDef.orig && !curPal) curPal = PAL_KEYS[0];
-      if (current) { scene.remove(current); if (current.userData.dispose) current.userData.dispose(); }
-      current = curDef.make(curDef.fixed ? undefined : (curPal ? NEW_PALETTES[curPal] : undefined));
-      current.scale.setScalar(curDef.scale);
-      scene.add(current);
-      const fx = !!curDef.fixed;
-      document.querySelectorAll('#ui .sw').forEach(b => {
-        b.classList.toggle('on', !fx && (b.dataset.k || null) === curPal);
-        if (fx) b.style.display = 'none'; else if (!b.classList.contains('orig')) b.style.display = '';
-      });
-      document.querySelector('#ui .sw.orig').style.display = (!fx && curDef.orig) ? '' : 'none';
-      actBox.innerHTML = '';
-      (current.userData.actions || []).forEach(([k, label]) => {
-        const b = document.createElement('button');
-        b.textContent = label;
-        b.addEventListener('click', () => current.userData.act(k));
-        actBox.appendChild(b);
-      });
-      if (curDef.link) {
-        const b = document.createElement('button');
-        b.textContent = curDef.link[1];
-        b.addEventListener('click', () => { location.href = curDef.link[0]; });
-        actBox.appendChild(b);
-      }
-      flyLight.visible = fx;
-      if (fx) {
-        const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
-        controls.target.set(v.target[0], v.target[1], v.target[2]);
-        const dir = new THREE.Vector3().fromArray(v.dir || [0.55, 0.3, 0.78]).normalize();
-        camera.position.copy(controls.target).addScaledVector(dir, v.dist);
-        gridHelper.position.y = v.groundY || 0;
-        gridHelper.scale.setScalar(2.4);
-      } else {
-        controls.target.set(0, 0.9, 0);
-        camera.position.set(0, 1.5, 3.5);
-        gridHelper.position.y = 0;
-        gridHelper.scale.setScalar(1);
-      }
-      controls.update();
-    }
-
-    const ui = document.getElementById('ui');
-    const sel = document.createElement('select');
-    LIST.forEach((d, i) => {
-      const o = document.createElement('option'); o.value = i; o.textContent = d.name; sel.appendChild(o);
-    });
-    sel.value = LIST.indexOf(curDef);
-    sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); });
-    ui.appendChild(sel);
-    const ob = document.createElement('button');
-    ob.className = 'sw orig'; ob.textContent = '元'; ob.title = '元の色'; ob.style.fontSize = '14px';
-    ob.addEventListener('click', () => { curPal = null; show(); });
-    ui.appendChild(ob);
-    PAL_KEYS.forEach(k => {
-      const b = document.createElement('button');
-      b.className = 'sw'; b.dataset.k = k; b.title = k;
-      b.style.background = '#' + NEW_PALETTES[k].main.toString(16).padStart(6, '0');
-      b.addEventListener('click', () => { curPal = k; show(); });
-      ui.appendChild(b);
-    });
-    const rotBtn = document.createElement('button');
-    rotBtn.textContent = '自動回転';
-    rotBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; rotBtn.style.outline = controls.autoRotate ? '3px solid #ff7a9c' : ''; });
-    ui.appendChild(rotBtn);
-    const actBox = document.createElement('span');
-    actBox.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
-    ui.appendChild(actBox);
-    show();
-
-    // --------------------------------------------------
-    // アニメーションループ & ウィンドウサイズ調整
-    // --------------------------------------------------
-    const clock = new THREE.Clock();
-    let tm = 0;
-    function animate() {
-      requestAnimationFrame(animate);
-      tm += Math.min(1 / 30, clock.getDelta());
-      if (curDef.fixed && current && current.userData.update) current.userData.update(tm);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  </script>
+<header>
+  <h1>3Dモデルズ</h1>
+  <p>おすと、回して見られます<span id="count"></span></p>
+</header>
+<main>
+  <details>
+    <summary>3Dデータの使い方</summary>
+    <ul>
+      <li>「⬇ GLB」で保存できます。GLBは、Blender、Unity、three.js などで読みこめる形式です。</li>
+      <li>見るだけなら、Windows の「3Dビューアー」などでも開けます。</li>
+      <li>「骨入り」は、ポーズを変えられるデータです。</li>
+      <li>「形と色だけ」のデータには、動きは入っていません。色がえできるキャラは、ピンクか元の色で保存されます。</li>
+      <li>ネコと柴犬の毛は特別な作りなので、今は見るだけです。</li>
+    </ul>
+  </details>
+  <div class="tabs" id="tabs"></div>
+  <div class="cards" id="cards"></div>
+</main>
+<script src="./models.js?v=2"></script>
+<script>
+// 前の「threejs/#wrestler」の形のリンクは 3D表示へ送る
+if (location.hash.length > 1) location.replace('viewer.html' + location.hash);
+const list = window.MODEL_LIST.slice().sort((a, b) => b.date.localeCompare(a.date));   // 同じ日は models.js の順
+const SIZES = {"red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/ball.glb":"83KB","glb/bear.glb":"168KB","glb/car.glb":"95KB","glb/cat.glb":"76KB","glb/chick.glb":"104KB","glb/crayfish.glb":"174KB","glb/cube.glb":"56KB","glb/dog.glb":"42KB","glb/donut.glb":"128KB","glb/dragon.glb":"141KB","glb/egg.glb":"89KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/gourd.glb":"88KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/panda.glb":"305KB","glb/penguin.glb":"113KB","glb/pudding.glb":"76KB","glb/rabbit.glb":"172KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB","glb/worm.glb":"118KB"};
+const ANIM = ["red-dragon.glb", "real-dragon/real-dragon.glb", "suit-man.glb", "woman/woman.glb", "man/man.glb", "wrestler.glb"];   // 動きも入っているファイル
+const TABS = [['すべて', () => true], ['骨入り', (m) => m.tags.includes('骨入り')], ['軽い', (m) => m.tags.includes('軽い')], ['保存できる', (m) => m.glb]];
+const newest = new Date(list[0].date);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+function card(m, i) {
+  const isNew = (Date.now() - new Date(m.date + 'T00:00:00+09:00')) / 864e5 <= 7;
+  const size = SIZES[m.glb] ? '（' + SIZES[m.glb] + '）' : '';
+  return `<div class="card">
+    <a class="view" href="viewer.html#${m.key}">
+      <img src="thumbs/${m.key}.jpg?v=2" alt="${esc(m.name)}" width="480" height="360" ${i < 4 ? '' : 'loading="lazy"'} decoding="async">
+      <div class="body"><h2>${esc(m.name)}</h2><p>${esc(m.desc)}</p>
+        <div class="meta">${isNew ? '<span class="new">NEW</span>' : ''}${m.tags.map((t) => '<span>' + t + '</span>').join('')}${Number(m.date.slice(5, 7))}/${Number(m.date.slice(8))}</div></div>
+    </a>
+    ${m.glb ? `<a class="dl" href="${m.glb}" download="${m.glb.split('/').pop()}">⬇ GLB${size}<br>${ANIM.includes(m.glb) ? '動きも入り' : '形と色だけ'}</a>` : '<div class="nodl">見るだけ（保存データなし）</div>'}
+  </div>`;
+}
+const tabs = document.getElementById('tabs');
+function render(n) {
+  const shown = list.filter(TABS[n][1]);
+  document.getElementById('cards').innerHTML = shown.map(card).join('');
+  [...tabs.children].forEach((b, i) => b.classList.toggle('on', i === n));
+}
+TABS.forEach(([name], i) => { const b = document.createElement('button'); b.textContent = name; b.onclick = () => render(i); tabs.appendChild(b); });
+document.getElementById('count').textContent = '（' + list.length + '体）';
+render(0);
+</script>
 </body>
 </html>

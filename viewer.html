@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D表示｜3Dモデルズ</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #e8eff7;
+    }
+    canvas {
+      display: block;
+    }
+    #ui {
+      position: fixed; top: 10px; left: 10px; z-index: 5;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-family: "BIZ UDPGothic", sans-serif; color: #333;
+    }
+    #ui select, #ui button {
+      font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px;
+      border-radius: 10px; border: 0; background: #fff; color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+    }
+    #ui a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; color: #333; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+    #ui a.dl { background: #e8553f; color: #fff; }
+    #ui .sw { width: 44px; padding: 0; border: 3px solid #fff; }
+    #ui .sw.on { border-color: #ff7a9c; }
+  </style>
+
+  <!-- 1. Three.js 本体 (r128系) の読み込み -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- 2. カメラ操作用 (OrbitControls) の読み込み -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- 3. 作成したモデルJSファイルを読み込み -->
+  <script src="./models.js?v=2"></script>
+  <script src="./newchars.js?v=20261115b"></script>
+  <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
+  <script src="./fly-models.js?v=20261214m"></script>
+  <!-- 2026-12-15 追加：フィギュアスケーター 男子・女子（ローポリ・骨入り）。figure-skater.js の Models.figureSkaterGirl() / Models.figureSkaterBoy() で作れます -->
+  <script src="./figure-skater.js?v=20261215d"></script>
+  <!-- 2026-12-13 追加：ローラーソード戦士（インラインスケート・バズーカ・光るソード・バーニア）。skater-hero.js の Models.skater() で作れます -->
+  <script src="./skater-hero.js?v=20261214m"></script>
+  <!-- 2026-12-13 追加：氷のドラゴン（イラスト版）。ice-dragon.js の Models.iceDragon() で作れます -->
+  <script src="./ice-dragon.js?v=20261214m"></script>
+  <!-- 2026-12-13 追加：キャタピラロボ（イラスト版）。tank-bot.js の Models.tankBot() で作れます -->
+  <script src="./tank-bot.js?v=20261214m"></script>
+  <!-- 2026-12-22 追加：ドラゴン（ローポリ・骨入り）。red-dragon.js の Models.redDragon() で作れます。3Dソフト用は red-dragon.glb -->
+  <script src="./red-dragon.js?v=20261222a"></script>
+  <!-- 2026-12-22 追加：ドラゴン（本気版）。real-dragon.js の Models.realDragon() で作れます。GLTFLoader が必要。きれいな表示ページは real-dragon/ -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="./real-dragon.js?v=20261222a"></script>
+  <!-- 2026-12-24 追加：プロレスラー（ローポリ・骨入り）。wrestler.js の Models.wrestler() で作れます。3Dソフト用は wrestler.glb -->
+  <script src="./wrestler.js?v=20261224e"></script>
+  <!-- 2026-12-24 追加：女性・男性（骨入り）。human.js の Models.woman() / Models.man()。きれいな表示ページは woman/ man/ -->
+  <script src="./human.js?v=20261224a"></script>
+  <!-- 2026-12-25 追加：黒服の男（スーツ・サングラス・二丁の銃、骨入り）。suit-man.js の Models.suitMan() で作れます。3Dソフト用は suit-man.glb -->
+  <script src="./suit-man.js?v=20261225a"></script>
+  <!-- 2026-12-25 追加：ネコちん（本物のネコ寄り・骨入り・毛つき）。neko.js の Models.neko() で作れます。きれいな表示ページは neko/ -->
+  <script src="./neko.js?v=20261225a"></script>
+  <!-- 2026-12-25 追加：柴犬（骨入り・毛つき・表情つき）。shiba.js の Models.shiba() で作れます。きれいな表示ページは shiba/ -->
+  <script src="./shiba.js?v=20261225b"></script>
+  <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
+</head>
+<body>
+  <!-- build: 2026-12-25c -->
+  <div id="ui"></div>
+  <script>
+    // --------------------------------------------------
+    // シーン・カメラ・レンダラーの設定
+    // --------------------------------------------------
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe8eff7);   // 明るい背景
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 1.5, 3.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    // マウスドラッグでカメラをぐるぐる回せるようにする
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    // ライトの設定（明るく照らす）
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.55);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
+
+    // --------------------------------------------------
+    // モデルの呼び出しと配置
+    // --------------------------------------------------
+    // 一覧は models.js（一覧ページと共通）
+    const LIST = window.MODEL_LIST;
+    const PAL_KEYS = window.NEW_PALETTES ? Object.keys(NEW_PALETTES) : [];
+
+    let current = null, curDef = LIST.find(d => d.key === ({ fsGirl: 'figureSkaterGirl', fsBoy: 'figureSkaterBoy' }[location.hash.slice(1)] || location.hash.slice(1))) || LIST[0], curPal = null;   // curPal が null のときは元の色（もとからいたキャラだけ）
+    const flyLight = new THREE.HemisphereLight(0xffffff, 0x778899, 0.7);   // うごくモデル用の補助ライト
+    scene.add(flyLight);
+    const gridHelper = new THREE.GridHelper(10, 10, 0x9fb0c4, 0xc9d4e2);
+    scene.add(gridHelper);
+    function show() {
+      if (!curDef.fixed && !curDef.orig && !curPal) curPal = PAL_KEYS[0];
+      if (current) { scene.remove(current); if (current.userData.dispose) current.userData.dispose(); }
+      current = curDef.make(curDef.fixed ? undefined : (curPal ? NEW_PALETTES[curPal] : undefined));
+      current.scale.setScalar(curDef.scale);
+      scene.add(current);
+      const fx = !!curDef.fixed;
+      document.querySelectorAll('#ui .sw').forEach(b => {
+        b.classList.toggle('on', !fx && (b.dataset.k || null) === curPal);
+        if (fx) b.style.display = 'none'; else if (!b.classList.contains('orig')) b.style.display = '';
+      });
+      document.querySelector('#ui .sw.orig').style.display = (!fx && curDef.orig) ? '' : 'none';
+      actBox.innerHTML = '';
+      (current.userData.actions || []).forEach(([k, label]) => {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.addEventListener('click', () => current.userData.act(k));
+        actBox.appendChild(b);
+      });
+      if (curDef.link) {
+        const b = document.createElement('button');
+        b.textContent = curDef.link[1];
+        b.addEventListener('click', () => { location.href = curDef.link[0]; });
+        actBox.appendChild(b);
+      }
+      flyLight.visible = fx;
+      if (fx) {
+        const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
+        controls.target.set(v.target[0], v.target[1], v.target[2]);
+        const dir = new THREE.Vector3().fromArray(v.dir || [0.55, 0.3, 0.78]).normalize();
+        camera.position.copy(controls.target).addScaledVector(dir, v.dist);
+        gridHelper.position.y = v.groundY || 0;
+        gridHelper.scale.setScalar(2.4);
+      } else {
+        controls.target.set(0, 0.9, 0);
+        camera.position.set(0, 1.5, 3.5);
+        gridHelper.position.y = 0;
+        gridHelper.scale.setScalar(1);
+      }
+      controls.update();
+    }
+
+    const ui = document.getElementById('ui');
+    const back = document.createElement('a');
+    back.className = 'btn'; back.href = './'; back.textContent = '← 一覧';
+    ui.appendChild(back);
+    const sel = document.createElement('select');
+    LIST.forEach((d, i) => {
+      const o = document.createElement('option'); o.value = i; o.textContent = d.name; sel.appendChild(o);
+    });
+    sel.value = LIST.indexOf(curDef);
+    sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); sync(); });
+    ui.appendChild(sel);
+    const ob = document.createElement('button');
+    ob.className = 'sw orig'; ob.textContent = '元'; ob.title = '元の色'; ob.style.fontSize = '14px';
+    ob.addEventListener('click', () => { curPal = null; show(); });
+    ui.appendChild(ob);
+    PAL_KEYS.forEach(k => {
+      const b = document.createElement('button');
+      b.className = 'sw'; b.dataset.k = k; b.title = k;
+      b.style.background = '#' + NEW_PALETTES[k].main.toString(16).padStart(6, '0');
+      b.addEventListener('click', () => { curPal = k; show(); });
+      ui.appendChild(b);
+    });
+    const rotBtn = document.createElement('button');
+    rotBtn.textContent = '自動回転';
+    rotBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; rotBtn.style.outline = controls.autoRotate ? '3px solid #ff7a9c' : ''; });
+    ui.appendChild(rotBtn);
+    const actBox = document.createElement('span');
+    actBox.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+    ui.appendChild(actBox);
+    const dl = document.createElement('a');
+    dl.className = 'btn dl';
+    ui.appendChild(dl);
+    function sync() {
+      history.replaceState(null, '', '#' + curDef.key);
+      dl.style.display = curDef.glb ? '' : 'none';
+      if (curDef.glb) { dl.href = curDef.glb; dl.download = curDef.glb.split('/').pop(); dl.textContent = '⬇ 3Dデータ（GLB）'; }
+    }
+    show(); sync();
+
+    // --------------------------------------------------
+    // アニメーションループ & ウィンドウサイズ調整
+    // --------------------------------------------------
+    const clock = new THREE.Clock();
+    let tm = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      tm += Math.min(1 / 30, clock.getDelta());
+      if (curDef.fixed && current && current.userData.update) current.userData.update(tm);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
