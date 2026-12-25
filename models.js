@@ -7,6 +7,8 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
 
+  add('dancerRiko', 'ダンサー リコ', '2026-12-25', 'ポニーテールとヘッドホン。踊りの動き20種類', ['うごく', '骨入り', '表情'], 'dancer-riko.glb', { link: ['https://sorafjah.github.io/dance2/', 'ゲームで見る'] });
+  add('dancerGaku', 'ダンサー ガク', '2026-12-25', '後ろかぶりのキャップ。踊りの動き20種類', ['うごく', '骨入り', '表情'], 'dancer-gaku.glb', { link: ['https://sorafjah.github.io/dance2/', 'ゲームで見る'] });
   add('shiba', 'おデブ柴犬', '2026-12-25', 'ふとまゆ・たれ目の、まるっこい柴犬', ['うごく', '骨入り'], null, { link: ['./shiba/', 'きれいに見る'] });
   add('neko', 'ネコちん（本物より）', '2026-12-25', '毛づくろいやあくびをするネコ', ['うごく', '骨入り'], null, { link: ['./neko/', 'きれいに見る'] });
   add('suitMan', '黒服の男', '2026-12-25', 'スーツにサングラス、二丁の銃', ['うごく', '骨入り'], 'suit-man.glb', { link: ['https://sorafjah.github.io/suits/', 'ゲームで見る'] });
