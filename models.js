@@ -7,6 +7,8 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
 
+  add('pandaAnime', 'パンダ（アニメ調）', '2026-12-25', '大きな目の、ぬいぐるみみたいな子パンダ', ['うごく', '骨入り'], 'panda-anime.glb', { link: ['https://sorafjah.github.io/pandas2/?look=anime', 'アプリで見る'] });
+  add('pandaReal', 'パンダ（本物より）', '2026-12-25', '笹をたべて、ころがって、ねるパンダ', ['うごく', '骨入り'], 'panda-real.glb', { link: ['https://sorafjah.github.io/pandas2/?look=real', '毛つきで見る'] });
   add('octopus', 'タコ', '2026-12-25', '8本の腕と吸盤がなめらかに動くタコ', ['うごく', '骨入り'], 'octopus.glb', { link: ['https://sorafjah.github.io/octopusy/', 'ゲームで見る'] });
 
   // 食べもの・台所道具（ゲーム「ジュワッ！食堂」から。foods.js）
