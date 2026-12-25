@@ -54,19 +54,19 @@ details ul { padding:0 0 12px 1.2em; }
       <li>見るだけなら、Windows の「3Dビューアー」などでも開けます。</li>
       <li>「骨入り」は、ポーズを変えられるデータです。</li>
       <li>「形と色だけ」のデータには、動きは入っていません。色がえできるキャラは、ピンクか元の色で保存されます。</li>
-      <li>ネコと柴犬の毛は特別な作りなので、今は見るだけです。</li>
+      <li>ネコちんと柴犬の保存データは、毛を1本ずつではなく、毛の色をぬった形にしています。</li>
     </ul>
   </details>
   <div class="tabs" id="tabs"></div>
   <div class="cards" id="cards"></div>
 </main>
-<script src="./models.js?v=8"></script>
+<script src="./models.js?v=9"></script>
 <script>
 // 前の「threejs/#wrestler」の形のリンクは 3D表示へ送る
 if (location.hash.length > 1) location.replace('viewer.html' + location.hash);
 const list = window.MODEL_LIST.slice().sort((a, b) => b.date.localeCompare(a.date));   // 同じ日は models.js の順
-const SIZES = {"glb/sheep-moko.glb":"1.3MB","glb/sheep-taisho.glb":"1.5MB","glb/sheep-pyon.glb":"1.4MB","glb/sheep-pokan.glb":"1.1MB","glb/sheep-wataame.glb":"1.3MB","glb/corgi.glb":"1.2MB","panda-anime.glb":"1.0MB","panda-real.glb":"1.4MB","octopus.glb":"1.7MB","dancer-riko.glb":"762KB","dancer-gaku.glb":"740KB","red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/cat.glb":"76KB","glb/chick.glb":"104KB","glb/crayfish.glb":"174KB","glb/dog.glb":"42KB","glb/dragon.glb":"141KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/panda.glb":"305KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB"};
-const ANIM = ["glb/sheep-moko.glb", "glb/sheep-taisho.glb", "glb/sheep-pyon.glb", "glb/sheep-pokan.glb", "glb/sheep-wataame.glb", "glb/corgi.glb", "panda-anime.glb", "panda-real.glb", "octopus.glb", "dancer-riko.glb", "dancer-gaku.glb", "red-dragon.glb", "real-dragon/real-dragon.glb", "suit-man.glb", "woman/woman.glb", "man/man.glb", "wrestler.glb"];   // 動きも入っているファイル
+const SIZES = {"neko.glb":"7.0MB","shiba.glb":"6.9MB","glb/sheep-moko.glb":"1.3MB","glb/sheep-taisho.glb":"1.5MB","glb/sheep-pyon.glb":"1.4MB","glb/sheep-pokan.glb":"1.1MB","glb/sheep-wataame.glb":"1.3MB","glb/corgi.glb":"1.2MB","panda-anime.glb":"1.0MB","panda-real.glb":"1.4MB","octopus.glb":"1.7MB","dancer-riko.glb":"762KB","dancer-gaku.glb":"740KB","red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/cat.glb":"76KB","glb/chick.glb":"104KB","glb/crayfish.glb":"174KB","glb/dog.glb":"42KB","glb/dragon.glb":"141KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/panda.glb":"305KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB"};
+const ANIM = ["neko.glb", "shiba.glb", "glb/sheep-moko.glb", "glb/sheep-taisho.glb", "glb/sheep-pyon.glb", "glb/sheep-pokan.glb", "glb/sheep-wataame.glb", "glb/corgi.glb", "panda-anime.glb", "panda-real.glb", "octopus.glb", "dancer-riko.glb", "dancer-gaku.glb", "red-dragon.glb", "real-dragon/real-dragon.glb", "suit-man.glb", "woman/woman.glb", "man/man.glb", "wrestler.glb"];   // 動きも入っているファイル
 const TABS = [['すべて', () => true], ['骨入り', (m) => m.tags.includes('骨入り')], ['軽い', (m) => m.tags.includes('軽い')], ['保存できる', (m) => m.glb]];
 const newest = new Date(list[0].date);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
