@@ -7,6 +7,8 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
 
+  add('octopus', 'タコ', '2026-12-25', '8本の腕と吸盤がなめらかに動くタコ', ['うごく', '骨入り'], 'octopus.glb', { link: ['https://sorafjah.github.io/octopusy/', 'ゲームで見る'] });
+
   // 食べもの・台所道具（ゲーム「ジュワッ！食堂」から。foods.js）
   add('omurice', 'オムライス', '2026-12-25', '切ると とろっと開く', ['うごく', '食べもの'], 'glb/omurice.glb');
   add('steakPlate', 'ステーキ', '2026-12-25', '切り口は ミディアムレア', ['食べもの'], 'glb/steakPlate.glb');
