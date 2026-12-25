@@ -7,6 +7,15 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
 
+  // 食べもの・台所道具（ゲーム「ジュワッ！食堂」から。foods.js）
+  add('omurice', 'オムライス', '2026-12-25', '切ると とろっと開く', ['うごく', '食べもの'], 'glb/omurice.glb');
+  add('steakPlate', 'ステーキ', '2026-12-25', '切り口は ミディアムレア', ['食べもの'], 'glb/steakPlate.glb');
+  add('chahan', 'チャーハン', '2026-12-25', 'お米を ひとつぶずつ 並べた', ['食べもの'], 'glb/chahan.glb');
+  [['negi', '長ねぎ'], ['ninjin', 'にんじん'], ['kyuuri', 'きゅうり'], ['tomato', 'トマト'], ['kiwi', 'キウイ'], ['renkon', 'れんこん'], ['tamanegi', '紫たまねぎ'], ['tamago', 'ゆでたまご'], ['futomaki', '太巻き'], ['rollcake', 'ロールケーキ'], ['suika', 'すいか'], ['orange', 'オレンジ'], ['chashu', 'チャーシュー'], ['frenchPan', 'フランスパン'], ['piyoame', 'ぴよこ飴', 'どこを切っても ひよこの顔']]
+    .forEach(([k, n, d]) => add(k, n, '2026-12-25', d || '輪切りにできる', ['うごく', '食べもの', '軽い'], 'glb/' + k + '.glb'));
+  add('wok', '中華なべ', '2026-12-25', '木の持ち手の 鉄なべ', ['道具', '軽い'], 'glb/wok.glb');
+  add('fryingPan', 'フライパン', '2026-12-25', '黒いフライパン', ['道具', '軽い'], 'glb/fryingPan.glb');
+  add('knife', '包丁', '2026-12-25', '三徳包丁', ['道具', '軽い'], 'glb/knife.glb');
   add('dancerRiko', 'ダンサー リコ', '2026-12-25', 'ポニーテールとヘッドホン。踊りの動き20種類', ['うごく', '骨入り', '表情'], 'dancer-riko.glb', { link: ['https://sorafjah.github.io/dance2/', 'ゲームで見る'] });
   add('dancerGaku', 'ダンサー ガク', '2026-12-25', '後ろかぶりのキャップ。踊りの動き20種類', ['うごく', '骨入り', '表情'], 'dancer-gaku.glb', { link: ['https://sorafjah.github.io/dance2/', 'ゲームで見る'] });
   add('shiba', 'おデブ柴犬', '2026-12-25', 'ふとまゆ・たれ目の、まるっこい柴犬', ['うごく', '骨入り'], null, { link: ['./shiba/', 'きれいに見る'] });
