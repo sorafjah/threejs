@@ -75,7 +75,7 @@ function card(m, i) {
   const size = SIZES[m.glb] ? '（' + SIZES[m.glb] + '）' : '';
   return `<div class="card">
     <a class="view" href="viewer.html#${m.key}">
-      <img src="thumbs/${m.key}.jpg?v=6" alt="${esc(m.name)}" width="480" height="360" ${i < 4 ? '' : 'loading="lazy"'} decoding="async">
+      <img src="thumbs/${m.key}.jpg?v=7" alt="${esc(m.name)}" width="480" height="360" ${i < 4 ? '' : 'loading="lazy"'} decoding="async">
       <div class="body"><h2>${esc(m.name)}</h2><p>${esc(m.desc)}</p>
         <div class="meta">${isNew ? '<span class="new">NEW</span>' : ''}${m.tags.map((t) => '<span>' + t + '</span>').join('')}${Number(m.date.slice(5, 7))}/${Number(m.date.slice(8))}</div></div>
     </a>
