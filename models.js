@@ -7,6 +7,12 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
 
+  add('sheepMoko', 'ひつじ もこ', '2026-12-25', 'まえの子に ついていくだけの、白いひつじ', ['うごく'], 'glb/sheep-moko.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
+  add('sheepTaisho', 'ひつじ たいしょう', '2026-12-25', 'まるまった角の、いばりんぼうの大きなひつじ', ['うごく'], 'glb/sheep-taisho.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
+  add('sheepPyon', 'こひつじ ぴょん', '2026-12-25', 'リボンをつけた、はねまわる子ひつじ', ['うごく'], 'glb/sheep-pyon.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
+  add('sheepPokan', 'ひつじ ぽかん', '2026-12-25', 'ぎょろ目で舌を出した、まぬけなひつじ', ['うごく'], 'glb/sheep-pokan.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
+  add('sheepWataame', 'ひつじ わたあめ', '2026-12-25', '毛をかりわすれて、もこもこのひつじ', ['うごく'], 'glb/sheep-wataame.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
+  add('corgi', 'コーギー', '2026-12-25', '走る・おすわりができる牧羊犬', ['うごく'], 'glb/corgi.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
   add('pandaAnime', 'パンダ（アニメ調）', '2026-12-25', '大きな目の、ぬいぐるみみたいな子パンダ', ['うごく', '骨入り'], 'panda-anime.glb', { link: ['https://sorafjah.github.io/pandas2/?look=anime', 'アプリで見る'] });
   add('pandaReal', 'パンダ（本物より）', '2026-12-25', '笹をたべて、ころがって、ねるパンダ', ['うごく', '骨入り'], 'panda-real.glb', { link: ['https://sorafjah.github.io/pandas2/?look=real', '毛つきで見る'] });
   add('octopus', 'タコ', '2026-12-25', '8本の腕と吸盤がなめらかに動くタコ', ['うごく', '骨入り'], 'octopus.glb', { link: ['https://sorafjah.github.io/octopusy/', 'ゲームで見る'] });
