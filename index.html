@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3Dモデルズ</title>
-<meta name="description" content="動くキャラ・どうぶつ・ロボ・ドラゴン・食べものの3Dモデル集。ブラウザで回して見て、GLBデータを保存できます。">
+<meta name="description" content="動くキャラ・どうぶつ・ロボ・ドラゴンの3Dモデル集。ブラウザで回して見て、GLBデータを保存できます。">
 <meta property="og:title" content="3Dモデルズ">
 <meta property="og:description" content="ブラウザで回して見られる3Dモデル集">
 <meta property="og:image" content="https://sorafjah.github.io/threejs/ogp.jpg">
@@ -60,14 +60,14 @@ details ul { padding:0 0 12px 1.2em; }
   <div class="tabs" id="tabs"></div>
   <div class="cards" id="cards"></div>
 </main>
-<script src="./models.js?v=6"></script>
+<script src="./models.js?v=7"></script>
 <script>
 // 前の「threejs/#wrestler」の形のリンクは 3D表示へ送る
 if (location.hash.length > 1) location.replace('viewer.html' + location.hash);
 const list = window.MODEL_LIST.slice().sort((a, b) => b.date.localeCompare(a.date));   // 同じ日は models.js の順
-const SIZES = {"panda-anime.glb":"1.0MB","panda-real.glb":"1.4MB","octopus.glb":"1.7MB","glb/omurice.glb":"3.0MB","glb/steakPlate.glb":"687KB","glb/chahan.glb":"3.1MB","glb/negi.glb":"207KB","glb/ninjin.glb":"196KB","glb/kyuuri.glb":"177KB","glb/tomato.glb":"154KB","glb/kiwi.glb":"195KB","glb/renkon.glb":"188KB","glb/tamanegi.glb":"169KB","glb/tamago.glb":"170KB","glb/futomaki.glb":"189KB","glb/rollcake.glb":"192KB","glb/suika.glb":"192KB","glb/orange.glb":"167KB","glb/chashu.glb":"198KB","glb/frenchPan.glb":"181KB","glb/piyoame.glb":"167KB","glb/wok.glb":"266KB","glb/fryingPan.glb":"68KB","glb/knife.glb":"196KB","dancer-riko.glb":"762KB","dancer-gaku.glb":"740KB","red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/ball.glb":"83KB","glb/bear.glb":"168KB","glb/car.glb":"95KB","glb/cat.glb":"76KB","glb/chick.glb":"104KB","glb/crayfish.glb":"174KB","glb/cube.glb":"56KB","glb/dog.glb":"42KB","glb/donut.glb":"128KB","glb/dragon.glb":"141KB","glb/egg.glb":"89KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/gourd.glb":"88KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/panda.glb":"305KB","glb/penguin.glb":"113KB","glb/pudding.glb":"76KB","glb/rabbit.glb":"172KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB","glb/worm.glb":"118KB"};
+const SIZES = {"panda-anime.glb":"1.0MB","panda-real.glb":"1.4MB","octopus.glb":"1.7MB","dancer-riko.glb":"762KB","dancer-gaku.glb":"740KB","red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/cat.glb":"76KB","glb/chick.glb":"104KB","glb/crayfish.glb":"174KB","glb/dog.glb":"42KB","glb/dragon.glb":"141KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/panda.glb":"305KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB"};
 const ANIM = ["panda-anime.glb", "panda-real.glb", "octopus.glb", "dancer-riko.glb", "dancer-gaku.glb", "red-dragon.glb", "real-dragon/real-dragon.glb", "suit-man.glb", "woman/woman.glb", "man/man.glb", "wrestler.glb"];   // 動きも入っているファイル
-const TABS = [['すべて', () => true], ['食べもの', (m) => m.tags.includes('食べもの') || m.tags.includes('道具')], ['骨入り', (m) => m.tags.includes('骨入り')], ['軽い', (m) => m.tags.includes('軽い')], ['保存できる', (m) => m.glb]];
+const TABS = [['すべて', () => true], ['骨入り', (m) => m.tags.includes('骨入り')], ['軽い', (m) => m.tags.includes('軽い')], ['保存できる', (m) => m.glb]];
 const newest = new Date(list[0].date);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 function card(m, i) {

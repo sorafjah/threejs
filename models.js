@@ -11,15 +11,6 @@
   add('pandaReal', 'パンダ（本物より）', '2026-12-25', '笹をたべて、ころがって、ねるパンダ', ['うごく', '骨入り'], 'panda-real.glb', { link: ['https://sorafjah.github.io/pandas2/?look=real', '毛つきで見る'] });
   add('octopus', 'タコ', '2026-12-25', '8本の腕と吸盤がなめらかに動くタコ', ['うごく', '骨入り'], 'octopus.glb', { link: ['https://sorafjah.github.io/octopusy/', 'ゲームで見る'] });
 
-  // 食べもの・台所道具（ゲーム「ジュワッ！食堂」から。foods.js）
-  add('omurice', 'オムライス', '2026-12-25', '切ると とろっと開く', ['うごく', '食べもの'], 'glb/omurice.glb');
-  add('steakPlate', 'ステーキ', '2026-12-25', '切り口は ミディアムレア', ['食べもの'], 'glb/steakPlate.glb');
-  add('chahan', 'チャーハン', '2026-12-25', 'お米を ひとつぶずつ 並べた', ['食べもの'], 'glb/chahan.glb');
-  [['negi', '長ねぎ'], ['ninjin', 'にんじん'], ['kyuuri', 'きゅうり'], ['tomato', 'トマト'], ['kiwi', 'キウイ'], ['renkon', 'れんこん'], ['tamanegi', '紫たまねぎ'], ['tamago', 'ゆでたまご'], ['futomaki', '太巻き'], ['rollcake', 'ロールケーキ'], ['suika', 'すいか'], ['orange', 'オレンジ'], ['chashu', 'チャーシュー'], ['frenchPan', 'フランスパン'], ['piyoame', 'ぴよこ飴', 'どこを切っても ひよこの顔']]
-    .forEach(([k, n, d]) => add(k, n, '2026-12-25', d || '輪切りにできる', ['うごく', '食べもの', '軽い'], 'glb/' + k + '.glb'));
-  add('wok', '中華なべ', '2026-12-25', '木の持ち手の 鉄なべ', ['道具', '軽い'], 'glb/wok.glb');
-  add('fryingPan', 'フライパン', '2026-12-25', '黒いフライパン', ['道具', '軽い'], 'glb/fryingPan.glb');
-  add('knife', '包丁', '2026-12-25', '三徳包丁', ['道具', '軽い'], 'glb/knife.glb');
   add('dancerRiko', 'ダンサー リコ', '2026-12-25', 'ポニーテールとヘッドホン。踊りの動き20種類', ['うごく', '骨入り', '表情'], 'dancer-riko.glb', { link: ['https://sorafjah.github.io/dance2/', 'ゲームで見る'] });
   add('dancerGaku', 'ダンサー ガク', '2026-12-25', '後ろかぶりのキャップ。踊りの動き20種類', ['うごく', '骨入り', '表情'], 'dancer-gaku.glb', { link: ['https://sorafjah.github.io/dance2/', 'ゲームで見る'] });
   add('shiba', 'おデブ柴犬', '2026-12-25', 'ふとまゆ・たれ目の、まるっこい柴犬', ['うごく', '骨入り'], null, { link: ['./shiba/', 'きれいに見る'] });
@@ -39,8 +30,6 @@
   add('mech', 'タンク型ロボ', '2026-12-13', '戦車のような足のロボ', ['うごく'], 'glb/mech.glb');
   add('crayfish', 'ザリガニ', '2026-12-13', '大きなはさみのザリガニ', ['うごく'], 'glb/crayfish.glb');
   add('excavator', 'パワーショベル', '2026-12-13', '腕が動くショベルカー', ['うごく'], 'glb/excavator.glb');
-  [['ball', 'まんまる'], ['egg', 'たまご'], ['gourd', 'ひょうたん'], ['worm', 'いもむし'], ['cube', 'しかく'], ['rabbit', 'うさぎ'], ['car', 'くるま'], ['pudding', 'プリン'], ['bear', 'くま'], ['penguin', 'ペンギン'], ['donut', 'ドーナツ']]
-    .forEach(([k, n]) => add(k, n, '2026-11-15', 'パステル色のかわいいキャラ（6色）', ['色がえ', '軽い'], 'glb/' + k + '.glb', { fixed: false, scale: 1.7, make: chara(k) }));
   [['chick', 'ひよこ', 1], ['panda', 'パンダ', 1], ['dog', 'いぬロボ', 0.9], ['cat', 'ネコ', 1.3]]
     .forEach(([k, n, s]) => add(k, n, '2026-07-28', 'はじめに作ったキャラ（色がえできる）', ['色がえ', '軽い'], 'glb/' + k + '.glb', { fixed: false, orig: true, scale: s, make: chara(k) }));
   window.MODEL_LIST = L;
