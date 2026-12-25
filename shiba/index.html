@@ -16,7 +16,7 @@ button[aria-pressed=true]{background:#c05f44;color:#fff}a:focus-visible,button:f
 #act{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px}#act button{pointer-events:auto}
 #tip{margin:0;font-size:13px;background:#fffaf1cc;padding:3px 12px;border-radius:10px}@media(max-height:420px){#tip{display:none}#act button{font-size:13px;padding:0 9px}}#load{position:fixed;inset:0;display:grid;place-items:center}
 </style></head><body>
-<!-- build: 2026-12-25e -->
+<!-- build: 2026-12-25f -->
 <div id="load">よみこみ中</div>
 <div id="top"><a href="../">← 一覧</a><button id="face" aria-pressed="false">顔</button><a class="r" href="https://sorafjah.github.io/kossori-dog2/">ゲームで あそぶ</a></div>
 <div id="ui"><p id="tip">ゆびで 回せます。ボタンで しぐさが かわります</p><div id="act"></div></div>
@@ -25,7 +25,7 @@ button[aria-pressed=true]{background:#c05f44;color:#fff}a:focus-visible,button:f
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=s=>document.querySelector(s);window.THREE=THREE;
-await new Promise((ok,ng)=>{const s=document.createElement('script');s.src='../shiba.js?v=20261225e';s.onload=ok;s.onerror=ng;document.head.append(s)});
+await new Promise((ok,ng)=>{const s=document.createElement('script');s.src='../shiba.js?v=20261225f';s.onload=ok;s.onerror=ng;document.head.append(s)});
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.05,30);
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(R.domElement);
 {const c=document.createElement('canvas');c.width=8;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#cbbfac');g.addColorStop(.6,'#e2d9ca');g.addColorStop(1,'#cfc3b0');x.fillStyle=g;x.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;S.background=t}
