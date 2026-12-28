@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>黒スーツのおじさん</title>
+<meta name="claude:search" content="黒いスーツとサングラスの中年男性の3Dキャラクターを、指で回したり近づけたりして全身を見られるページ。正面・ななめ・横・後ろ・顔・手・足もとのボタンつき。灰色のスタジオ風の背景。3Dモデルビューア。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#c4c5c6;color:#17181a;font:16px/1.5 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}
+#v{position:fixed;inset:0;touch-action:none}#v canvas{display:block}
+.back{position:fixed;right:10px;top:8px;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;background:#f7f7f6;color:#17181a;text-decoration:none;font-weight:700;font-size:14px}
+h1{position:fixed;left:16px;top:12px;margin:0;font-size:18px;line-height:1.3;font-weight:700;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 10px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 15px;border:0;border-radius:10px;background:#f7f7f6;color:#17181a;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+button[aria-pressed=true]{background:#17181a;color:#fff;box-shadow:0 0 0 2px #fff}
+button:focus-visible{outline:3px solid #b3261e;outline-offset:2px}
+#l{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#c4c5c6}
+#l i{display:block;width:200px;height:6px;border-radius:3px;background:#a5a6a8;overflow:hidden}#l b{display:block;height:100%;width:0;background:#17181a}
+</style></head><body>
+<div id="v" role="img" aria-label="黒スーツのおじさんの3Dモデル。指で回せます"></div>
+<h1>黒スーツのおじさん</h1>
+<a class="back" href="../">← 一覧</a>
+<nav id="n"></nav>
+<div id="l"><span id="t">読みこみ中</span><i><b id="b"></b></i></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),n=$('n');
+const B=[['front','正面'],['diag','ななめ'],['side','横'],['back','後ろ'],['face','顔'],['hand','手'],['feet','足もと']];
+n.innerHTML=B.map(([k,s])=>`<button data-k="${k}" aria-pressed="false">${s}</button>`).join('')+'<button id="s" aria-pressed="false">まわす</button>';
+const mark=k=>{document.querySelector("h1").style.visibility=["face","hand","feet",""].includes(k)?"hidden":"";n.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));};
+try{
+  const {start}=await import('./js/main.js');
+  const G=await start({el:$('v'),glb:'./ojisan.glb',glb2:'./ojisan-3dsoft.glb',pad:()=>n.offsetHeight,onTouch:()=>mark(''),
+    onProgress:e=>{const all=e.total||6630000;$('b').style.width=Math.min(100,e.loaded/all*100)+'%';}});
+  const stop=()=>{G.spin(false);$('s').setAttribute('aria-pressed','false');};
+  mark('front');
+  n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.id==='s'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);G.spin(on);if(on)mark('');return;}
+    stop();mark(b.dataset.k);G.view(b.dataset.k);});
+  $('l').remove();
+}catch(e){console.error(e);$('t').textContent='表示できませんでした。ページを開き直してください。';}
+</script></body></html>
