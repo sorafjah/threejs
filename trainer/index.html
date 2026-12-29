@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+<title>運動のお手本トレーナー</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #e4ebf2; font-family: "BIZ UDPGothic", sans-serif; color: #26324a; }
+  canvas { display: block; }
+  .bar { position: fixed; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; pointer-events: none; }
+  #top { top: 0; } #bottom { bottom: 0; }
+  .bar > * { pointer-events: auto; }
+  .bar a { display: inline-flex; align-items: center; color: #26324a; text-decoration: none; }
+  button, .bar a { font: inherit; font-size: 16px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #fff; color: #26324a; box-shadow: 0 1px 4px rgba(38,50,74,.22); cursor: pointer; }
+  button[aria-pressed="true"] { background: #2b3a5e; color: #fff; }
+  button:focus-visible, .bar a:focus-visible { outline: 3px solid #35a5cc; outline-offset: 2px; }
+  #msg { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="./trainer.js?v=20261229i"></script>
+</head>
+<body>
+<div id="msg">読みこみ中…</div>
+<div class="bar" id="top"><a href="../">← 一覧</a></div><div class="bar" id="bottom"></div>
+<script>
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe4ebf2);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); document.body.appendChild(renderer.domElement);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.maxPolarAngle = 1.62; controls.minDistance = 0.6; controls.maxDistance = 9;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xe3dcdc, 0.92));
+const sun = new THREE.DirectionalLight(0xffffff, 0.24); sun.position.set(-2, 4, 4); scene.add(sun);
+const grid = new THREE.GridHelper(6, 12, 0x9fb0c4, 0xcbd5e2); scene.add(grid);
+// 足もとの やわらかい影
+const cv = document.createElement('canvas'); cv.width = cv.height = 128; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(64, 64, 4, 64, 64, 64);
+gr.addColorStop(0, 'rgba(50,65,95,.38)'); gr.addColorStop(1, 'rgba(50,65,95,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.003; scene.add(sh);
+
+const p = Models.trainer(), u = p.userData; scene.add(p);
+let face = false;   // 顔を追いかける
+const headAt = () => { const b = p.getObjectByName('Head'), v = new THREE.Vector3(); if (!b) return null; b.getWorldPosition(v); v.y += 0.06; return v; };
+function follow() { const h = face && headAt(); if (!h) return; const m = h.sub(controls.target); controls.target.add(m); camera.position.add(m); }
+function view(deg) {
+  face = deg === 'face';
+  if (face) { const h = headAt(); if (!h) return; controls.target.copy(h); camera.position.set(h.x + 0.55, h.y + 0.04, h.z + 0.85); controls.update(); return; }
+  const tall = innerHeight > innerWidth, a = deg * Math.PI / 180, d = tall ? 6.4 : 4.1;
+  controls.target.set(0, 0.86, 0); camera.position.set(Math.sin(a) * d, 1.05, Math.cos(a) * d); controls.update();
+}
+function row(el, items, on, fn) {
+  const bs = items.map(([k, label]) => { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', k === on);
+    b.onclick = () => { bs.forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(k); }; el.appendChild(b); return b; });
+}
+const top_ = document.getElementById('top'), bot = document.getElementById('bottom');
+row(top_, u.actions, 'Squat', u.act);
+row(bot, [[0, '前'], [90, '横'], [180, '後ろ'], [35, 'ななめ'], ['face', '顔']], 35, view);
+row(bot, [[1, 'ふつう'], [0.5, 'ゆっくり'], [0, '止める']], 1, (k) => { u.speed = k; });
+function size() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
+addEventListener('resize', size); size(); view(35);
+u.ready.then(() => document.getElementById('msg').remove(), () => { document.getElementById('msg').textContent = '読みこめませんでした。サーバー経由で開いてください。'; });
+const clock = new THREE.Clock(); let t = 0;
+(function loop() { requestAnimationFrame(loop); t += Math.min(0.05, clock.getDelta()); u.update(t); follow(); controls.update(); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>
