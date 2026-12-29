@@ -26,6 +26,8 @@
       border-radius: 10px; border: 0; background: #fff; color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.25);
     }
     #ui a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; color: #333; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+    #ui.many { gap: 5px; right: 10px; }
+    #ui.many select, #ui.many button, #ui.many a.btn { font-size: 13px; min-height: 32px; padding: 0 8px; border-radius: 8px; }
     #ui a.dl { background: #e8553f; color: #fff; }
     #ui .sw { width: 44px; padding: 0; border: 3px solid #fff; }
     #ui .sw.on { border-color: #ff7a9c; }
@@ -38,7 +40,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
   <!-- 3. 作成したモデルJSファイルを読み込み -->
-  <script src="./models.js?v=11"></script>
+  <script src="./models.js?v=12"></script>
   <script src="./newchars.js?v=20261225a"></script>
   <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
   <script src="./fly-models.js?v=20261215m"></script>
@@ -76,8 +78,8 @@
   <!-- 2026-12-29 追加：黒スーツのおじさん（骨なし）。ojisan.js の Models.ojisan()。きれいな表示ページは ojisan/、3Dソフト用は ojisan/ojisan-3dsoft.glb -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
   <script src="./ojisan.js?v=20261229a"></script>
-  <!-- 2026-12-29 追加：黒スーツのおじさん(ゲーム用)（骨入り・動き13種類）。ojisan-game.js の Models.ojisanGame() で作れます。3Dソフト用は ojisan-game.glb -->
-  <script src="./ojisan-game.js?v=20261229d"></script>
+  <!-- 2026-12-29 追加：黒スーツのおじさん(ゲーム用)（骨入り・動き21種類）。ojisan-game.js の Models.ojisanGame() で作れます。3Dソフト用は ojisan-game.glb -->
+  <script src="./ojisan-game.js?v=20261229e"></script>
   <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
@@ -140,6 +142,7 @@
       });
       document.querySelector('#ui .sw.orig').style.display = (!fx && curDef.orig) ? '' : 'none';
       actBox.innerHTML = '';
+      document.getElementById('ui').classList.toggle('many', (current.userData.actions || []).length > 14);   // ボタンが多いモデルは小さくする
       (current.userData.actions || []).forEach(([k, label]) => {
         const b = document.createElement('button');
         b.textContent = label;
