@@ -7,6 +7,7 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
 
+  add('ojisanGame', '黒スーツのおじさん(ゲーム用)', '2026-12-29', '立つ・歩く・走るが入った、ゲームで使える軽い版', ['うごく', '骨入り'], 'ojisan-game.glb');
   add('ojisan', '黒スーツのおじさん', '2026-12-29', 'サングラスに黒手袋、きびしい顔の中年男性', [], 'ojisan/ojisan-3dsoft.glb', { link: ['./ojisan/', 'きれいに見る'] });
   add('sheepMoko', 'ひつじ もこ', '2026-12-25', 'まえの子に ついていくだけの、白いひつじ', ['うごく'], 'glb/sheep-moko.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
   add('sheepTaisho', 'ひつじ たいしょう', '2026-12-25', 'まるまった角の、いばりんぼうの大きなひつじ', ['うごく'], 'glb/sheep-taisho.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
