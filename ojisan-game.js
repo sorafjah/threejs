@@ -45,7 +45,7 @@
     };
     u.ready = new Promise((ok, ng) => {
       if (!T.GLTFLoader) { console.error('ojisan-game.js を使うには GLTFLoader も読みこんでください'); return ng(new Error('GLTFLoader')); }
-      new T.GLTFLoader().load(new URL('ojisan-game.glb?v=20261229c', BASE).href, (f) => {
+      new T.GLTFLoader().load(new URL('ojisan-game.glb?v=20261229d', BASE).href, (f) => {
         f.scene.traverse((x) => {
           if (!x.isMesh) return;
           x.frustumCulled = false;
