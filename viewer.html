@@ -28,6 +28,8 @@
     #ui a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; color: #333; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
     #ui.many { gap: 5px; right: 10px; }
     #ui.many select, #ui.many button, #ui.many a.btn { font-size: 13px; min-height: 32px; padding: 0 8px; border-radius: 8px; }
+    @media (max-width: 700px), (max-height: 480px) { #ui { gap: 6px; right: 10px; } #ui select, #ui button, #ui a.btn { font-size: 13px; min-height: 36px; padding: 0 9px; } #ui select { max-width: 12em; } }
+    @media (max-height: 480px) and (orientation: landscape) { #ui { right: auto; width: 46%; } }
     #ui a.dl { background: #e8553f; color: #fff; }
   </style>
 
@@ -38,7 +40,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
   <!-- 3. 作成したモデルJSファイルを読み込み -->
-  <script src="./models.js?v=16"></script>
+  <script src="./models.js?v=17"></script>
   <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
   <script src="./fly-models.js?v=20261215m"></script>
   <!-- 2026-12-15 追加：フィギュアスケーター 男子・女子（ローポリ・骨入り）。figure-skater.js の Models.figureSkaterGirl() / Models.figureSkaterBoy() で作れます -->
@@ -81,11 +83,11 @@
   <script src="./trainer/trainer.js?v=20261229i"></script>
   <!-- 2026-12-30 追加：道頓堀の町（100分の1の模型）。doutonbori/doutonbori.js の Models.doutonbori()。3Dソフト用は doutonbori/doutonbori.glb、ゲーム用は maps リポジトリの doutonbori/town/town.js -->
   <script src="./doutonbori/doutonbori.js?v=20261230a"></script>
-  <!-- 2026-12-30 追加：ワオキツネザル（骨入り・人間と同じ動き10種類・尻尾がゆれる）。lemur/lemur.js の Models.lemur() で作れます。3Dソフト用は lemur/lemur.glb -->
-  <script src="./lemur/lemur.js?v=20261230b"></script>
+  <!-- 2026-12-30 追加：シマエナガ・ひよこ（毛つき・動きつき）。birds/birds.js の Models.shimaenaga() / Models.hiyoko() で作れます。3Dソフト用は birds/shimaenaga.glb / birds/hiyoko.glb -->
+  <script src="./birds/birds.js?v=20261230a"></script>
 </head>
 <body>
-  <!-- build: 2026-12-25i -->
+  <!-- build: 2026-12-30a -->
   <div id="ui"></div>
   <script>
     // --------------------------------------------------
@@ -167,7 +169,7 @@
       const o = document.createElement('option'); o.value = i; o.textContent = d.name; sel.appendChild(o);
     });
     sel.value = LIST.indexOf(curDef);
-    sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); sync(); });
+    sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); sync(); fit(); });
     ui.appendChild(sel);
     const rotBtn = document.createElement('button');
     rotBtn.textContent = '自動回転';
@@ -184,7 +186,16 @@
       dl.style.display = curDef.glb ? '' : 'none';
       if (curDef.glb) { dl.href = curDef.glb; dl.download = curDef.glb.split('/').pop(); dl.textContent = '⬇ 3Dデータ（GLB）'; }
     }
-    show(); sync();
+    // 上のボタンに モデルが隠れないように、ボタンの下の あいている所のまんなかに 映す
+    function fit() {
+      const w = window.innerWidth, h = window.innerHeight, top = Math.min(h * 0.45, ui.getBoundingClientRect().bottom);
+      if (h <= 480 && w > h) { camera.setViewOffset(w, h, -w * 0.23, 0, w, h); camera.zoom = 1; camera.updateProjectionMatrix(); return; }   // 横向きのスマホは ボタンが左、モデルが右
+      camera.setViewOffset(w, h, 0, -top / 2, w, h);
+      camera.zoom = Math.max(0.55, Math.min(1, (h - top) / h * Math.max(1, 0.75 * h / w) * 1.08));
+      camera.updateProjectionMatrix();
+    }
+    show(); sync(); fit();
+    window.addEventListener('load', fit);
 
     // --------------------------------------------------
     // アニメーションループ & ウィンドウサイズ調整
@@ -204,6 +215,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      fit();
     });
   </script>
 </body>
