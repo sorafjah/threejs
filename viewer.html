@@ -29,8 +29,6 @@
     #ui.many { gap: 5px; right: 10px; }
     #ui.many select, #ui.many button, #ui.many a.btn { font-size: 13px; min-height: 32px; padding: 0 8px; border-radius: 8px; }
     #ui a.dl { background: #e8553f; color: #fff; }
-    #ui .sw { width: 44px; padding: 0; border: 3px solid #fff; }
-    #ui .sw.on { border-color: #ff7a9c; }
   </style>
 
   <!-- 1. Three.js 本体 (r128系) の読み込み -->
@@ -40,8 +38,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
   <!-- 3. 作成したモデルJSファイルを読み込み -->
-  <script src="./models.js?v=13"></script>
-  <script src="./newchars.js?v=20261225a"></script>
+  <script src="./models.js?v=14"></script>
   <!-- 2026-12-13 追加：ドラゴン・ロボ・ザリガニ・パワーショベル（動くローポリ）。fly-models.js の Models.xxx() で作れます -->
   <script src="./fly-models.js?v=20261215m"></script>
   <!-- 2026-12-15 追加：フィギュアスケーター 男子・女子（ローポリ・骨入り）。figure-skater.js の Models.figureSkaterGirl() / Models.figureSkaterBoy() で作れます -->
@@ -82,7 +79,6 @@
   <script src="./ojisan-game.js?v=20261229e"></script>
   <!-- 2026-12-29 追加：運動のお手本トレーナー（骨入り・動き10種類）。trainer/trainer.js の Models.trainer() で作れます。3Dソフト用は trainer/trainer.glb -->
   <script src="./trainer/trainer.js?v=20261229i"></script>
-  <!-- ※ ひよこ・パンダ・いぬロボ・ネコも newchars.js に入っています（色違い対応版）。piyo.js / panda.js / dogcat.js は元のままの単体ファイルです -->
 </head>
 <body>
   <!-- build: 2026-12-25i -->
@@ -124,25 +120,17 @@
     // --------------------------------------------------
     // 一覧は models.js（一覧ページと共通）
     const LIST = window.MODEL_LIST;
-    const PAL_KEYS = window.NEW_PALETTES ? Object.keys(NEW_PALETTES) : [];
 
-    let current = null, curDef = LIST.find(d => d.key === ({ fsGirl: 'figureSkaterGirl', fsBoy: 'figureSkaterBoy' }[location.hash.slice(1)] || location.hash.slice(1))) || LIST[0], curPal = null;   // curPal が null のときは元の色（もとからいたキャラだけ）
+    let current = null, curDef = LIST.find(d => d.key === ({ fsGirl: 'figureSkaterGirl', fsBoy: 'figureSkaterBoy' }[location.hash.slice(1)] || location.hash.slice(1))) || LIST[0];
     const flyLight = new THREE.HemisphereLight(0xffffff, 0x778899, 0.7);   // うごくモデル用の補助ライト
     scene.add(flyLight);
     const gridHelper = new THREE.GridHelper(10, 10, 0x9fb0c4, 0xc9d4e2);
     scene.add(gridHelper);
     function show() {
-      if (!curDef.fixed && !curDef.orig && !curPal) curPal = PAL_KEYS[0];
       if (current) { scene.remove(current); if (current.userData.dispose) current.userData.dispose(); }
-      current = curDef.make(curDef.fixed ? undefined : (curPal ? NEW_PALETTES[curPal] : undefined));
+      current = curDef.make();
       current.scale.setScalar(curDef.scale);
       scene.add(current);
-      const fx = !!curDef.fixed;
-      document.querySelectorAll('#ui .sw').forEach(b => {
-        b.classList.toggle('on', !fx && (b.dataset.k || null) === curPal);
-        if (fx) b.style.display = 'none'; else if (!b.classList.contains('orig')) b.style.display = '';
-      });
-      document.querySelector('#ui .sw.orig').style.display = (!fx && curDef.orig) ? '' : 'none';
       actBox.innerHTML = '';
       document.getElementById('ui').classList.toggle('many', (current.userData.actions || []).length > 14);   // ボタンが多いモデルは小さくする
       (current.userData.actions || []).forEach(([k, label]) => {
@@ -157,20 +145,12 @@
         b.addEventListener('click', () => { location.href = curDef.link[0]; });
         actBox.appendChild(b);
       }
-      flyLight.visible = fx;
-      if (fx) {
-        const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
-        controls.target.set(v.target[0], v.target[1], v.target[2]);
-        const dir = new THREE.Vector3().fromArray(v.dir || [0.55, 0.3, 0.78]).normalize();
-        camera.position.copy(controls.target).addScaledVector(dir, v.dist);
-        gridHelper.position.y = v.groundY || 0;
-        gridHelper.scale.setScalar(2.4);
-      } else {
-        controls.target.set(0, 0.9, 0);
-        camera.position.set(0, 1.5, 3.5);
-        gridHelper.position.y = 0;
-        gridHelper.scale.setScalar(1);
-      }
+      const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
+      controls.target.set(v.target[0], v.target[1], v.target[2]);
+      const dir = new THREE.Vector3().fromArray(v.dir || [0.55, 0.3, 0.78]).normalize();
+      camera.position.copy(controls.target).addScaledVector(dir, v.dist);
+      gridHelper.position.y = v.groundY || 0;
+      gridHelper.scale.setScalar(2.4);
       controls.update();
     }
 
@@ -185,17 +165,6 @@
     sel.value = LIST.indexOf(curDef);
     sel.addEventListener('change', () => { curDef = LIST[+sel.value]; show(); sync(); });
     ui.appendChild(sel);
-    const ob = document.createElement('button');
-    ob.className = 'sw orig'; ob.textContent = '元'; ob.title = '元の色'; ob.style.fontSize = '14px';
-    ob.addEventListener('click', () => { curPal = null; show(); });
-    ui.appendChild(ob);
-    PAL_KEYS.forEach(k => {
-      const b = document.createElement('button');
-      b.className = 'sw'; b.dataset.k = k; b.title = k;
-      b.style.background = '#' + NEW_PALETTES[k].main.toString(16).padStart(6, '0');
-      b.addEventListener('click', () => { curPal = k; show(); });
-      ui.appendChild(b);
-    });
     const rotBtn = document.createElement('button');
     rotBtn.textContent = '自動回転';
     rotBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; rotBtn.style.outline = controls.autoRotate ? '3px solid #ff7a9c' : ''; });
@@ -221,7 +190,7 @@
     function animate() {
       requestAnimationFrame(animate);
       tm += Math.min(1 / 30, clock.getDelta());
-      if (curDef.fixed && current && current.userData.update) current.userData.update(tm);
+      if (current && current.userData.update) current.userData.update(tm);
       controls.update();
       renderer.render(scene, camera);
     }

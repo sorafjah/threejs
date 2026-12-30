@@ -3,9 +3,8 @@
    glb: ダウンロードできるファイル。写真は thumbs/<key>.jpg */
 (function () {
   const M = () => window.Models;
-  const chara = (k) => (pal) => window.NEW_CHARS[k].create(pal);
   const L = [];
-  const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, fixed: true, orig: false, scale: 1, make: () => M()[key]() }, extra));
+  const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, scale: 1, make: () => M()[key]() }, extra));
 
   add('trainer', '運動のお手本トレーナー', '2026-12-29', 'スクワットやストレッチを見せる女性。動き10種類', ['うごく', '骨入り'], 'trainer/trainer.glb', { make: () => M().trainer({ dim: 0.7 }), link: ['./trainer/', '向きや速さを変えて見る'] });
   add('ojisanGame', '黒スーツのおじさん(ゲーム用)', '2026-12-29', '歩く・すわる・剣・ピストルなど動き21種類。ゲームで使える軽い版', ['うごく', '骨入り'], 'ojisan-game.glb');
@@ -39,7 +38,5 @@
   add('mech', 'タンク型ロボ', '2026-12-13', '戦車のような足のロボ', ['うごく'], 'glb/mech.glb');
   add('crayfish', 'ザリガニ', '2026-12-13', '大きなはさみのザリガニ', ['うごく'], 'glb/crayfish.glb');
   add('excavator', 'パワーショベル', '2026-12-13', '腕が動くショベルカー', ['うごく'], 'glb/excavator.glb');
-  [['chick', 'ひよこ', 1], ['panda', 'パンダ', 1], ['dog', 'いぬロボ', 0.9], ['cat', 'ネコ', 1.3]]
-    .forEach(([k, n, s]) => add(k, n, '2026-07-28', 'はじめに作ったキャラ（色がえできる）', ['色がえ', '軽い'], 'glb/' + k + '.glb', { fixed: false, orig: true, scale: s, make: chara(k) }));
   window.MODEL_LIST = L;
 })();
