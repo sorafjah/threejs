@@ -6,6 +6,7 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, scale: 1, make: () => M()[key]() }, extra));
 
+  add('lemur', 'ワオキツネザル', '2026-12-30', 'スクワットや走る動きができる。しましまの尻尾がゆれる。動き10種類', ['うごく', '骨入り'], 'lemur/lemur.glb', { make: () => M().lemur({ dim: 0.8 }) });
   add('doutonbori', '道頓堀の町', '2026-12-30', '実際の地図データから作った戎橋のまわり。建物1,470軒が1軒ずつ別の部品', [], 'doutonbori/doutonbori.glb', { link: ['https://sorafjah.github.io/maps/doutonbori/', '空を飛んで見る'] });
   add('trainer', '運動のお手本トレーナー', '2026-12-29', 'スクワットやストレッチを見せる女性。動き10種類', ['うごく', '骨入り'], 'trainer/trainer.glb', { make: () => M().trainer({ dim: 0.7 }), link: ['./trainer/', '向きや速さを変えて見る'] });
   add('ojisanGame', '黒スーツのおじさん(ゲーム用)', '2026-12-29', '歩く・すわる・剣・ピストルなど動き21種類。ゲームで使える軽い版', ['うごく', '骨入り'], 'ojisan-game.glb');
