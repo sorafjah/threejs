@@ -148,7 +148,7 @@
       const v = current.userData.view || { dist: 10, target: [0, 1, 0] };
       controls.target.set(v.target[0], v.target[1], v.target[2]);
       const dir = new THREE.Vector3().fromArray(v.dir || [0.55, 0.3, 0.78]).normalize();
-      camera.position.copy(controls.target).addScaledVector(dir, v.dist);
+      camera.position.copy(controls.target).addScaledVector(dir, v.dist * Math.max(1, 0.75 / camera.aspect));   // たて長の画面は、左右が切れないように引く
       gridHelper.position.y = v.groundY || 0;
       gridHelper.scale.setScalar(2.4);
       controls.update();
