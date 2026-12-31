@@ -1,4 +1,4 @@
-/* 黒スーツのおじさん（ゲーム用・骨入り・動きつき）（Three.js グローバル THREE 用。r128 で確認）  2026-12-29
+/* 黒スーツのおじさん（骨入り・動きつき）（Three.js グローバル THREE 用。r128 で確認）  2026-12-29
    Models.ojisanGame() で THREE.Group を返す。正面が +z、足もとが y=0、身長 約1.83（1 = 1m）。
    約1万8千ポリゴン、約2MB、素材1つ、画像は 1024px 2枚と 512px 1枚。先に GLTFLoader を読みこんでおく。
    使い方：
@@ -98,7 +98,7 @@
           sword = hold(s); pistol = hold(p);
         }
         g.add(f.scene); const w = want; cur = null; play(w, 0); mixer.update(0); ok(g);
-      }, undefined, (e) => { console.error('黒スーツのおじさん（ゲーム用）を読みこめませんでした', e); ng(e); });
+      }, undefined, (e) => { console.error('黒スーツのおじさんを読みこめませんでした', e); ng(e); });
     });
     u.ready.catch(() => {});
     return g;

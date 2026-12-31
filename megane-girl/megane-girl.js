@@ -1,4 +1,4 @@
-/* メガネの女の子（パーカー・お団子・骨入り・動き18種類）（Three.js グローバル THREE 用。r128 で確認）  2026-12-31
+/* パーカーの女性（パーカー・お団子・骨入り・動き18種類）（Three.js グローバル THREE 用。r128 で確認）  2026-12-31
    Models.meganeGirl() で THREE.Group を返す。正面が +z、足もとが y=0、身長 約1.55（1 = 1m）。約5万ポリゴン。先に GLTFLoader を読みこんでおく。
    使い方：
      const p = Models.meganeGirl(); scene.add(p);
@@ -95,7 +95,7 @@
       }
       g.add(f.scene); const w = want; cur = null; play(w, 0); mixer.update(0); return g;
     });
-    u.ready.catch((e) => console.error('メガネの女の子を読みこめませんでした', e));
+    u.ready.catch((e) => console.error('パーカーの女性を読みこめませんでした', e));
     return g;
   };
 })(typeof window !== 'undefined' ? window : globalThis);

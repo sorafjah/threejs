@@ -1,4 +1,4 @@
-/* 青いジャージの男の子（メガネ・骨入り）（Three.js グローバル THREE 用。r128 で確認）  2026-12-31
+/* 青ジャージの男性（メガネ・骨入り）（Three.js グローバル THREE 用。r128 で確認）  2026-12-31
    Models.jerseyBoy() で THREE.Group を返す。正面が +z、足もとが y=0、身長 約1.75（1 = 1m）。約4.4万ポリゴン。先に GLTFLoader を読みこんでおく。
    使い方：
      const p = Models.jerseyBoy(); scene.add(p);
@@ -32,7 +32,7 @@
       });
       g.add(f.scene); return g;
     });
-    u.ready.catch((e) => console.error('ジャージの男の子を読みこめませんでした', e));
+    u.ready.catch((e) => console.error('青ジャージの男性を読みこめませんでした', e));
     return g;
   };
 })(typeof window !== 'undefined' ? window : globalThis);

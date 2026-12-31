@@ -1,4 +1,4 @@
-/* 運動のお手本を見せる女性トレーナー（骨入り・動きつき）（Three.js グローバル THREE 用。r128 で確認）  2026-12-29
+/* トレーナーの女性（骨入り・動きつき）（Three.js グローバル THREE 用。r128 で確認）  2026-12-29
    Models.trainer() で THREE.Group を返す。正面が +z、足もとが y=0、身長 約1.7（1 = 1m、靴と髪を含む）。先に GLTFLoader を読みこんでおく。
    使い方：
      const p = Models.trainer(); scene.add(p);

@@ -6,14 +6,14 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, scale: 1, make: () => M()[key]() }, extra));
 
-  add('jerseyBoy', '青いジャージの男の子', '2026-12-31', '黒ぶちメガネに青いジャージの男の子。アニメ調の顔と輪郭線', ['骨入り'], 'jersey-boy/jersey-boy.glb', { make: () => M().jerseyBoy({ dim: 0.67 }) });
-  add('meganeGirl', 'メガネの女の子', '2026-12-31', 'お団子ヘアに丸メガネ、パーカーの女の子。剣やピストルもふくむ動き18種類', ['うごく', '骨入り'], 'megane-girl/megane-girl.glb', { make: () => M().meganeGirl({ dim: 0.6 }) });
+  add('jerseyBoy', '青ジャージの男性', '2026-12-31', '黒ぶちメガネに青いジャージの男性。アニメ調の顔と輪郭線', ['骨入り'], 'jersey-boy/jersey-boy.glb', { make: () => M().jerseyBoy({ dim: 0.67 }) });
+  add('meganeGirl', 'パーカーの女性', '2026-12-31', 'お団子ヘアに丸メガネ、パーカーの女性。剣やピストルもふくむ動き18種類', ['うごく', '骨入り'], 'megane-girl/megane-girl.glb', { make: () => M().meganeGirl({ dim: 0.6 }) });
   add('shimaenaga', 'シマエナガ', '2026-12-30', 'まっ白でまんまるの小鳥。羽が1まいずつ動く。動き7種類', ['うごく', '骨入り'], 'birds/shimaenaga.glb', { link: ['https://sorafjah.github.io/kotori2/', 'ゲームで見る'] });
   add('hiyoko', 'ひよこ', '2026-12-30', 'ふわふわの黄色いひよこ。歩く・つつく・ころがるなど動き7種類', ['うごく'], 'birds/hiyoko.glb', { link: ['https://sorafjah.github.io/piyo-line/', 'アプリで見る'] });
   add('doutonbori', '道頓堀の町', '2026-12-30', '実際の地図データから作った戎橋のまわり。建物1,470軒が1軒ずつ別の部品', [], 'doutonbori/doutonbori.glb', { link: ['https://sorafjah.github.io/maps/doutonbori/', '空を飛んで見る'] });
-  add('trainer', '運動のお手本トレーナー', '2026-12-29', 'スクワットやストレッチを見せる女性。動き10種類', ['うごく', '骨入り'], 'trainer/trainer.glb', { make: () => M().trainer({ dim: 0.7 }), link: ['./trainer/', '向きや速さを変えて見る'] });
-  add('ojisanGame', '黒スーツのおじさん(ゲーム用)', '2026-12-29', '歩く・すわる・剣・ピストルなど動き21種類。ゲームで使える軽い版', ['うごく', '骨入り'], 'ojisan-game.glb');
-  add('ojisan', '黒スーツのおじさん', '2026-12-29', 'サングラスに黒手袋、きびしい顔の中年男性', [], 'ojisan/ojisan-3dsoft.glb', { link: ['./ojisan/', 'きれいに見る'] });
+  add('trainer', 'トレーナーの女性', '2026-12-29', 'スクワットやストレッチを見せる女性。動き10種類', ['うごく', '骨入り'], 'trainer/trainer.glb', { make: () => M().trainer({ dim: 0.7 }), link: ['./trainer/', '向きや速さを変えて見る'] });
+  add('ojisanGame', '黒スーツのおじさん', '2026-12-29', '歩く・すわる・剣・ピストルなど動き21種類。ゲームで使える軽い版', ['うごく', '骨入り'], 'ojisan-game.glb');
+  add('ojisan', '黒スーツのおじさん（リアル）', '2026-12-29', 'サングラスに黒手袋、きびしい顔の中年男性', [], 'ojisan/ojisan-3dsoft.glb', { link: ['./ojisan/', 'きれいに見る'] });
   add('sheepMoko', 'ひつじ もこ', '2026-12-25', 'まえの子に ついていくだけの、白いひつじ', ['うごく'], 'glb/sheep-moko.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
   add('sheepTaisho', 'ひつじ たいしょう', '2026-12-25', 'まるまった角の、いばりんぼうの大きなひつじ', ['うごく'], 'glb/sheep-taisho.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });
   add('sheepPyon', 'こひつじ ぴょん', '2026-12-25', 'リボンをつけた、はねまわる子ひつじ', ['うごく'], 'glb/sheep-pyon.glb', { link: ['https://sorafjah.github.io/sheeps/', '毛つきで見る'] });

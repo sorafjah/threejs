@@ -1,4 +1,4 @@
-/* 黒スーツのおじさん（Three.js グローバル THREE 用。r128 で確認）  2026-12-29
+/* 黒スーツのおじさん（リアル）（Three.js グローバル THREE 用。r128 で確認）  2026-12-29
    Models.ojisan() で THREE.Group を返す。正面が +z、足もとが y=0、身長 約1.83。骨と動きはなし。
    約54万ポリゴン（大きいのでゲームでは重め）。先に GLTFLoader と MeshoptDecoder を読みこんでおく。
    ※ きれいな表示ページは ojisan/。3Dソフト用は ojisan/ojisan-3dsoft.glb
