@@ -6,6 +6,7 @@
   const L = [];
   const add = (key, name, date, desc, tags, glb, extra) => L.push(Object.assign({ key, name, date, desc, tags, glb, scale: 1, make: () => M()[key]() }, extra));
 
+  add('jerseyBoy', '青いジャージの男の子', '2026-12-31', '黒ぶちメガネに青いジャージの男の子。アニメ調の顔と輪郭線', ['骨入り'], 'jersey-boy/jersey-boy.glb', { make: () => M().jerseyBoy({ dim: 0.67 }) });
   add('meganeGirl', 'メガネの女の子', '2026-12-31', 'お団子ヘアに丸メガネ、パーカーの女の子。剣やピストルもふくむ動き18種類', ['うごく', '骨入り'], 'megane-girl/megane-girl.glb', { make: () => M().meganeGirl({ dim: 0.6 }) });
   add('shimaenaga', 'シマエナガ', '2026-12-30', 'まっ白でまんまるの小鳥。羽が1まいずつ動く。動き7種類', ['うごく', '骨入り'], 'birds/shimaenaga.glb', { link: ['https://sorafjah.github.io/kotori2/', 'ゲームで見る'] });
   add('hiyoko', 'ひよこ', '2026-12-30', 'ふわふわの黄色いひよこ。歩く・つつく・ころがるなど動き7種類', ['うごく'], 'birds/hiyoko.glb', { link: ['https://sorafjah.github.io/piyo-line/', 'アプリで見る'] });
