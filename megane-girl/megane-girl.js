@@ -33,7 +33,7 @@
       const dt = last === null ? 0 : Math.min(0.05, Math.max(0, t - last)); last = t;
       if (mixer && u.speed > 0) mixer.update(dt * u.speed);
     };
-    u.ready = new Promise((ok, ng) => new T.GLTFLoader().load(new URL('megane-girl.glb?v=20261231a', BASE).href, ok, undefined, ng)).then((f) => {
+    u.ready = new Promise((ok, ng) => new T.GLTFLoader().load(new URL('megane-girl.glb?v=20261231b', BASE).href, ok, undefined, ng)).then((f) => {
       const done = new Set();
       f.scene.traverse((x) => {
         if (!x.isMesh) return;
@@ -44,6 +44,8 @@
         if (OLD && !o.srgb) { if (m.map) { m.map.encoding = T.LinearEncoding; m.map.needsUpdate = true; m.needsUpdate = true; } else m.color.convertLinearToSRGB(); }
         if (o.dim) m.color.multiplyScalar(o.dim);
         if (m.map) m.map.anisotropy = 4;
+        // 顔と手は、強い照明でも 頬に かたい影が出ないように、色の一部を 自分で光らせて やわらげる
+        if (/^(Skin|SkinPlain|Ear)$/.test(m.name)) { m.emissive.copy(m.color).multiplyScalar(0.62); if (m.map) m.emissiveMap = m.map; m.color.multiplyScalar(0.6); m.needsUpdate = true; }
       });
       mixer = new T.AnimationMixer(f.scene);
       f.animations.forEach((c) => { acts[c.name] = mixer.clipAction(c); });
