@@ -1,5 +1,5 @@
 /* ワイシャツのおじさん（骨入り・動きつき）（Three.js グローバル THREE 用。r128 で確認）  2026-12-31
-   黒スーツのおじさん（ojisan-game.js）の着がえ版。白いワイシャツ・黒ネクタイ・両うでのアームクリップ・素手。
+   黒スーツのおじさん（ojisan-game.js）の着がえ版。白いワイシャツ（第一ボタン開け・ネクタイなし）・普通の眼鏡・素手。
    Models.ojisanShirt() で THREE.Group を返す。正面が +z、足もとが y=0、身長 約1.83（1 = 1m）。
    約2万2千ポリゴン、約2MB、素材2つ。先に GLTFLoader を読みこんでおく。
    使い方・骨の名前・21種類の動き（p.userData.act('Walk') など）は ojisan-game.js と同じ。くわしい説明はそちら。
@@ -45,7 +45,7 @@
     };
     u.ready = new Promise((ok, ng) => {
       if (!T.GLTFLoader) { console.error('ojisan-shirt.js を使うには GLTFLoader も読みこんでください'); return ng(new Error('GLTFLoader')); }
-      new T.GLTFLoader().load(new URL('ojisan-shirt.glb?v=20261231a', BASE).href, (f) => {
+      new T.GLTFLoader().load(new URL('ojisan-shirt.glb?v=20261231b', BASE).href, (f) => {
         f.scene.traverse((x) => {
           if (!x.isMesh) return;
           x.frustumCulled = false;
