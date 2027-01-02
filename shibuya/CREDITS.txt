@@ -1,0 +1,16 @@
+渋谷の町の3Dデータ　出典と使うときの約束
+
+出典（実際のデータを加工して作成しています）
+建物：3D都市モデル（Project PLATEAU）東京23区（国土交通省、CC BY 4.0）を indigo-lab のベクトルタイル経由で加工
+地面の高さ：国土地理院の標高データを加工（Mira190/blue-hour の terrain.json 経由）
+道路・横断歩道：© OpenStreetMap contributors（ODbL）
+
+使うとき・配るとき
+・作品の中や説明欄に、上の出典と「加工して作成」を表示してください。
+・OpenStreetMap をもとにした地図データは ODbL です。データを作り変えて配るときは、同じ ODbL で公開してください。
+　https://opendatacommons.org/licenses/odbl/
+・PLATEAU の利用条件　https://www.mlit.go.jp/plateau/site-policy/
+・地理院の利用規約　https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+・OpenStreetMap の表示　https://www.openstreetmap.org/copyright
+・国や提供元が、このデータを作ったり保証したりしているわけではありません。
+・実在の店や会社とは関係ありません。

@@ -1,0 +1,16 @@
+道頓堀の町の3Dデータ　出典と使うときの約束
+
+出典（実際のデータを加工して作成しています）
+建物・道：3D都市モデル（Project PLATEAU）大阪市（2025年度）（国土交通省）を加工
+地面：地理院タイル（国土地理院）を加工
+川・橋など：© OpenStreetMap contributors（ODbL）
+
+使うとき・配るとき
+・作品の中や説明欄に、上の出典と「加工して作成」を表示してください。
+・OpenStreetMap をもとにした地図データは ODbL です。データを作り変えて配るときは、同じ ODbL で公開してください。
+　https://opendatacommons.org/licenses/odbl/
+・PLATEAU の利用条件　https://www.mlit.go.jp/plateau/site-policy/
+・地理院の利用規約　https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+・OpenStreetMap の表示　https://www.openstreetmap.org/copyright
+・国や提供元が、このデータを作ったり保証したりしているわけではありません。
+・実在の店や会社とは関係ありません。

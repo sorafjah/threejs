@@ -35,6 +35,7 @@ main { max-width:1200px; margin:0 auto; padding:14px 12px 60px; }
 .meta .new { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
 .dl, .nodl { margin:6px 10px 10px; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:.8rem; text-align:center; }
 .dl { background:var(--accent); color:#fff; text-decoration:none; font-weight:700; }
+.credit { margin:4px 10px 0; font-size:.68rem; color:var(--muted); }
 .nodl { color:var(--muted); background:var(--bg); }
 details { background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:0 14px; margin-bottom:12px; font-size:.85rem; }
 summary { min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer; }
@@ -52,6 +53,7 @@ details ul { padding:0 0 12px 1.2em; }
     <ul>
       <li>「⬇ GLB」で保存できます。GLBは、Blender、Unity、three.js などで読みこめる形式です。</li>
       <li>見るだけなら、Windows の「3Dビューアー」などでも開けます。</li>
+      <li>町のデータを作品で使うときは、出典の表示が必要です。カードの「出典」を見てください。</li>
       <li>「骨入り」は、ポーズを変えられるデータです。</li>
       <li>「形と色だけ」のデータには、動きは入っていません。</li>
       <li>ネコちんと柴犬の保存データは、毛を1本ずつではなく、毛の色をぬった形にしています。</li>
@@ -60,12 +62,12 @@ details ul { padding:0 0 12px 1.2em; }
   <div class="tabs" id="tabs"></div>
   <div class="cards" id="cards"></div>
 </main>
-<script src="./models.js?v=23"></script>
+<script src="./models.js?v=24"></script>
 <script>
 // 前の「threejs/#wrestler」の形のリンクは 3D表示へ送る
 if (location.hash.length > 1) location.replace('viewer.html' + location.hash);
 const list = window.MODEL_LIST.slice().sort((a, b) => b.date.localeCompare(a.date));   // 同じ日は models.js の順
-const SIZES = {"ojisan-shirt/ojisan-shirt.glb":"2.0MB","jersey-boy/jersey-boy.glb":"1.6MB","megane-girl/megane-girl.glb":"3.5MB","birds/shimaenaga.glb":"4.4MB","birds/hiyoko.glb":"1.4MB","doutonbori/doutonbori.glb":"20.8MB","trainer/trainer.glb":"4.1MB","ojisan-game.glb":"1.8MB","ojisan/ojisan-3dsoft.glb":"19.3MB","neko.glb":"7.0MB","shiba.glb":"6.9MB","glb/sheep-moko.glb":"1.3MB","glb/sheep-taisho.glb":"1.5MB","glb/sheep-pyon.glb":"1.4MB","glb/sheep-pokan.glb":"1.1MB","glb/sheep-wataame.glb":"1.3MB","glb/corgi.glb":"1.2MB","panda-anime.glb":"1.0MB","panda-real.glb":"1.4MB","octopus.glb":"1.7MB","dancer-riko.glb":"762KB","dancer-gaku.glb":"740KB","red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/crayfish.glb":"174KB","glb/dragon.glb":"141KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB"};
+const SIZES = {"shibuya/shibuya.glb":"3.2MB","ojisan-shirt/ojisan-shirt.glb":"2.0MB","jersey-boy/jersey-boy.glb":"1.6MB","megane-girl/megane-girl.glb":"3.5MB","birds/shimaenaga.glb":"4.4MB","birds/hiyoko.glb":"1.4MB","doutonbori/doutonbori.glb":"20.8MB","trainer/trainer.glb":"4.1MB","ojisan-game.glb":"1.8MB","ojisan/ojisan-3dsoft.glb":"19.3MB","neko.glb":"7.0MB","shiba.glb":"6.9MB","glb/sheep-moko.glb":"1.3MB","glb/sheep-taisho.glb":"1.5MB","glb/sheep-pyon.glb":"1.4MB","glb/sheep-pokan.glb":"1.1MB","glb/sheep-wataame.glb":"1.3MB","glb/corgi.glb":"1.2MB","panda-anime.glb":"1.0MB","panda-real.glb":"1.4MB","octopus.glb":"1.7MB","dancer-riko.glb":"762KB","dancer-gaku.glb":"740KB","red-dragon.glb":"1.5MB","real-dragon/real-dragon.glb":"13.7MB","suit-man.glb":"1.4MB","woman/woman.glb":"11.0MB","man/man.glb":"11.0MB","wrestler.glb":"413KB","glb/crayfish.glb":"174KB","glb/dragon.glb":"141KB","glb/excavator.glb":"214KB","glb/figureSkaterBoy.glb":"525KB","glb/figureSkaterGirl.glb":"532KB","glb/iceDragon.glb":"477KB","glb/mech.glb":"314KB","glb/skater.glb":"463KB","glb/tankBot.glb":"1.0MB"};
 const ANIM = ["ojisan-shirt/ojisan-shirt.glb", "megane-girl/megane-girl.glb", "birds/shimaenaga.glb", "birds/hiyoko.glb", "trainer/trainer.glb", "ojisan-game.glb", "neko.glb", "shiba.glb", "glb/sheep-moko.glb", "glb/sheep-taisho.glb", "glb/sheep-pyon.glb", "glb/sheep-pokan.glb", "glb/sheep-wataame.glb", "glb/corgi.glb", "panda-anime.glb", "panda-real.glb", "octopus.glb", "dancer-riko.glb", "dancer-gaku.glb", "red-dragon.glb", "real-dragon/real-dragon.glb", "suit-man.glb", "woman/woman.glb", "man/man.glb", "wrestler.glb"];   // 動きも入っているファイル
 const TABS = [['すべて', () => true], ['骨入り', (m) => m.tags.includes('骨入り')], ['軽い', (m) => m.tags.includes('軽い')], ['保存できる', (m) => m.glb]];
 const newest = new Date(list[0].date);
@@ -79,6 +81,7 @@ function card(m, i) {
       <div class="body"><h2>${esc(m.name)}</h2><p>${esc(m.desc)}</p>
         <div class="meta">${isNew ? '<span class="new">NEW</span>' : ''}${m.tags.map((t) => '<span>' + t + '</span>').join('')}${Number(m.date.slice(5, 7))}/${Number(m.date.slice(8))}</div></div>
     </a>
+    ${m.credit ? `<a class="credit" href="${m.credit}">出典：PLATEAU・国土地理院・OpenStreetMap<br>使うときは出典の表示が必要</a>` : ''}
     ${m.glb ? `<a class="dl" href="${m.glb}" download="${m.glb.split('/').pop()}">⬇ GLB${size}<br>${ANIM.includes(m.glb) ? '動きも入り' : '形と色だけ'}</a>` : '<div class="nodl">見るだけ（保存データなし）</div>'}
   </div>`;
 }

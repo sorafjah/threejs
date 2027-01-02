@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>渋谷の町</title>
+<style>body{margin:0;overflow:hidden;font:14px sans-serif}canvas{display:block;touch-action:none}button{position:fixed;right:12px;bottom:calc(36px + env(safe-area-inset-bottom));padding:14px 20px;border:0;border-radius:30px;background:#111;color:#fff;font-weight:700}small{position:fixed;left:8px;bottom:calc(6px + env(safe-area-inset-bottom));background:#fffc;color:#111;padding:2px 6px;font-size:9px}</style>
+<button id="m">空から見る</button><small><a href="CREDITS.txt" style="color:inherit">出典</a> 建物:国交省PLATEAUを加工(indigo-lab経由) 地形:国土地理院を加工 道路:© OpenStreetMap contributors</small>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="town.js"></script>
+<script>
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xaed4f2);const C=new THREE.PerspectiveCamera(70,1,.5,2000),town=makeTown(THREE);S.add(town.group,new THREE.HemisphereLight(0xffffff,0x776655,.85));const L=new THREE.DirectionalLight(0xffffff,.4);L.position.set(1,2,1);S.add(L);
+let sky=false,x=14,z=14,yaw=.85,ang=.7,tilt=.75,down=null;
+m.onclick=()=>{sky=!sky;m.textContent=sky?'歩く':'空から見る'};
+const c=R.domElement;c.onpointerdown=e=>{down={x:e.clientX,y:e.clientY,t:performance.now(),moved:0};c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down.x=e.clientX;down.y=e.clientY;down.moved+=Math.abs(dx)+Math.abs(dy);if(sky){ang-=dx*.006;tilt=Math.max(.3,Math.min(1.4,tilt+dy*.004))}else yaw+=dx*.005};
+c.onpointerup=c.onpointercancel=()=>down=null;
+const size=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize=size;size();
+let last=0;R.setAnimationLoop(ms=>{const dt=Math.min(.05,(ms-last)/1000);last=ms;
+if(sky){const d=C.aspect<1?360:260;C.position.set(-60+Math.sin(ang)*Math.cos(tilt)*d,Math.sin(tilt)*d,-20+Math.cos(ang)*Math.cos(tilt)*d);C.lookAt(-60,0,-20)}else{
+if(down&&down.moved<12&&ms-down.t>200){const nx=x-Math.sin(yaw)*7*dt,nz=z-Math.cos(yaw)*7*dt;if(!town.blocked(nx,z))x=nx;if(!town.blocked(x,nz))z=nz}
+const y=town.groundY(x,z)+1.7;C.position.set(x,y,z);C.lookAt(x-Math.sin(yaw),y+.32,z-Math.cos(yaw))}
+town.update(ms/1000);R.render(S,C)});
+</script>
