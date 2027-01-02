@@ -13,9 +13,9 @@
     c.style.cssText = 'position:fixed;left:8px;bottom:6px;font:11px "BIZ UDPGothic",sans-serif;color:#456;z-index:4;pointer-events:none'; document.body.appendChild(c); u.dispose = () => c.remove();
     u.ready = new Promise((ok, ng) => {
       const L = new T.GLTFLoader(); L.setMeshoptDecoder(root.MeshoptDecoder);
-      L.load(new URL('view.glb?v=20261230a', BASE).href, (f) => {
+      L.load(new URL('view.glb?v=20270102', BASE).href, (f) => {
         const s = f.scene, seen = new Set(); s.scale.multiplyScalar(0.01); s.rotation.y = Math.PI; s.position.set(0.6, 0, -0.19);   // 川のある北側を手前に
-        s.traverse((x) => { if (!x.isMesh || seen.has(x.material)) return; const o = x.material; seen.add(o); if (o.map) { o.color.setScalar(0.6); o.map.encoding = T.LinearEncoding; o.map.anisotropy = 4; o.map.needsUpdate = true; } else o.color.setRGB(0.27, 0.43, 0.40); o.needsUpdate = true; });
+        s.traverse((x) => { if (!x.isMesh || seen.has(x.material)) return; const o = x.material; seen.add(o); o.color.convertLinearToSRGB().multiplyScalar(0.68); o.roughness = 1; o.needsUpdate = true; });
         g.add(s); ok(g);
       }, undefined, ng);
     });
